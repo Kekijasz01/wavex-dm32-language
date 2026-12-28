@@ -238,7 +238,7 @@ void home_info(void)
 	char t[80], l[24], *p;		// 1.3: room for the longest line (24 was 2 short for "FM W  RX only  tx  T103.5": the radio crashed)
 	int s = rv.level > 9 ? 9 : rv.level;
 	if (rv.tx) {
-		p = put_s(t, "TX "); p = put_s(p, v_pow[ui_setting(SET_POWER)->v]); p = put_s(p, "  "); p = put_u(p, radio_tx_seconds(), 1, ' '); p = put_s(p, " s");
+		p = put_s(t, "TX "); p = put_s(p, ui_setting_value(SET_POWER, ui_setting(SET_POWER)->v)); p = put_s(p, "  "); p = put_u(p, radio_tx_seconds(), 1, ' '); p = put_s(p, " s");
 		int rs = radio_rpt_state(); if (rs) put_s(p, rs == 2 ? "  RPT OK" : "  RPT ...");	// 1.7 (#168): the repeater answered (or not yet)
 	}
 	else {

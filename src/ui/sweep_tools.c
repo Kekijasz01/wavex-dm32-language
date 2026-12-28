@@ -357,7 +357,7 @@ void hunt_detection_tick(uint32_t ms)
 	if (pr < det_proof0) det_proof0 = pr;		// the decoder started over after the mode change: its counts from 0
 	if ((det_ms += ms) < 800) return;
 	int got = det_modes[det_i] == 1 ? dmr_stats.bursts - det_bursts >= 4 || dmr_call.active : pr - det_proof0 >= 2;
-	if (got) { char t[80], *p = put_s(t, "Found: "); put_s(p, v_mode[det_modes[det_i]]); ui_toast(t); det_i = -1; return; }
+	if (got) { char t[80], *p = put_s(t, "Found: "); put_s(p, ui_setting_value(SET_MODE, det_modes[det_i])); ui_toast(t); det_i = -1; return; }
 	if (++det_i < (int)sizeof det_modes) { detect_try(); return; }
 	det_i = -1; ui_setting(SET_MODE)->v = 0; settings_apply(SET_MODE); if (ui_screen_current() == S_HOME) home_live(); ui_toast("No digital mode found: FM");
 }

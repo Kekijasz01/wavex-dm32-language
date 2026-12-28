@@ -273,7 +273,7 @@ static void key_action(int a)
 		if (screen == S_HOME) home_draw();
 		return; }
 	case 9: ui_setting(SET_POWER)->v = (uint8_t)((ui_setting(SET_POWER)->v + 1) % 3); settings_apply(SET_POWER);
-		{ char t[80], *p = put_s(t, "TX power "); put_s(p, v_pow[ui_setting(SET_POWER)->v]); toast(t); } return;
+		{ char t[80], *p = put_s(t, "TX power "); put_s(p, ui_setting_value(SET_POWER, ui_setting(SET_POWER)->v)); toast(t); } return;
 	case 10: key_lock = !key_lock; status_bar(); toast(key_lock ? "Keys locked: hold Back or this key to unlock" : "Keys unlocked"); return;	// 1.5: the same key unlocks
 	case 11: dual_set(!radio_dual_on()); toast(radio_dual_on() ? "Dual watch on" : "Dual watch off"); if (screen == S_HOME) home_draw(); return;
 	case 12: open_app(A_TEXT); return;
@@ -662,7 +662,7 @@ static void ars_step(void)
 	int o = auto_offs(ui_region(), rv.hz), cur = ui_setting(SET_OFFS)->v;
 	if (o == cur || (!o && cur != ars_set)) return;
 	ui_setting(SET_OFFS)->v = (uint8_t)o; settings_apply(SET_OFFS); ars_set = (uint8_t)o;
-	toast(o ? v_offs[o] : "Offset turned off");
+	toast(o ? ui_setting_value(SET_OFFS, o) : "Offset turned off");
 }
 static void entry_done(void)
 {
@@ -677,7 +677,7 @@ static void entry_done(void)
 		if (ui_setting(SET_AUTOOFS)->v) {		// ARS, the automatic repeater shift: the usual split for where it is (the band plan of its region)
 			o = auto_offs(ui_region(), hz);
 			ui_setting(SET_OFFS)->v = (uint8_t)o; settings_apply(SET_OFFS); ars_set = (uint8_t)o;
-			if (o) toast(v_offs[o]);
+			if (o) toast(ui_setting_value(SET_OFFS, o));
 		}
 		if (!o) vfo_clean_note(was);
 	}

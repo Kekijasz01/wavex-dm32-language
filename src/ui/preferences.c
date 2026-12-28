@@ -36,58 +36,62 @@ int sun_up(void)
 }
 static int aprs_theme(int v) { return v == 10 ? (sun_up() ? 9 : 10) : v - 2; }	// gfx_theme 9 light, 10 dark, 11-14 night
 
-static const char *const v_sq[] = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9" };
-const char *const v_step[] = { "2.5k", "5k", "6.25k", "12.5k", "25k" };
+#define V_RAW(text) { .literal = text, .text_id = 0 }
+#define V_TEXT(key) { .literal = 0, .text_id = TXT_##key }
+
+static const ui_value_t v_port[PORT_N] = { V_TEXT(VAL_PC_LINK), V_TEXT(VAL_HOTSPOT), V_RAW("KISS TNC"), V_RAW("CAT"), V_TEXT(VAL_NMEA_OUT), V_TEXT(VAL_NETWORK) };
+static const ui_value_t v_sq[] = { V_RAW("0"), V_RAW("1"), V_RAW("2"), V_RAW("3"), V_RAW("4"), V_RAW("5"), V_RAW("6"), V_RAW("7"), V_RAW("8"), V_RAW("9") };
+static const ui_value_t v_step[] = { V_RAW("2.5k"), V_RAW("5k"), V_RAW("6.25k"), V_RAW("12.5k"), V_RAW("25k") };
 const uint32_t step_hz[] = { 2500, 5000, 6250, 12500, 25000 };
-static const char *const v_bw[] = { "Narrow", "Wide" };
+static const ui_value_t v_bw[] = { V_TEXT(VAL_NARROW), V_TEXT(VAL_WIDE) };
 const uint16_t ctcss[] = { 0, 670, 693, 719, 744, 770, 797, 825, 854, 885, 915, 948, 974, 1000, 1035, 1072, 1109,
 	1148, 1188, 1230, 1273, 1318, 1365, 1413, 1462, 1500, 1567, 1598, 1622, 1655, 1679, 1713, 1738, 1773, 1799, 1835,
 	1862, 1899, 1928, 1966, 1995, 2035, 2065, 2107, 2181, 2257, 2291, 2336, 2418, 2503, 2541 };
-const char *const v_ctcss[] = { "Off", "67.0", "69.3", "71.9", "74.4", "77.0", "79.7", "82.5", "85.4", "88.5",
-	"91.5", "94.8", "97.4", "100.0", "103.5", "107.2", "110.9", "114.8", "118.8", "123.0", "127.3", "131.8", "136.5",
-	"141.3", "146.2", "150.0", "156.7", "159.8", "162.2", "165.5", "167.9", "171.3", "173.8", "177.3", "179.9",
-	"183.5", "186.2", "189.9", "192.8", "196.6", "199.5", "203.5", "206.5", "210.7", "218.1", "225.7", "229.1",
-	"233.6", "241.8", "250.3", "254.1" };
-const char *const v_pow[] = { "Low", "Mid", "High" };
-static const char *const v_light[] = { "10 s", "30 s", "1 min", "5 min", "Always" };
-static const char *const v_beeplvl[] = { "Mid", "Low", "High" };	// the beeps' level (GitHub bug 33; High: as before)
-static const char *const v_onoff[] = { "Off", "On" };
-static const char *const v_roger[] = { "Off", "On", "Long", "Low", "Melody" };	// 1.5 (Discord): longer, lower and three-note roger beeps
-static const char *const v_onrev[] = { "On", "Off" };
-static const char *const v_theme[] = { "WaveX", "Night red", "Black/orange", "Light", "Deep sea", "Graphite", "Contrast", "Pink", "Auto", "Green", "APRS+ auto", "APRS+ light", "APRS+ dark", "APRS+ amber", "APRS+ red", "APRS+ green", "APRS+ blue", "Outdoor" };	// 1.2: Green (Discord); APRS+: auto by the sun, light, dark, night in four colours
-static const char *const v_region[] = { "Auto", "IARU R1", "IARU R2", "IARU R3" };	// the band plan for what sends by itself (region.c)
-static const char *const v_apath[] = { "WIDE1,2", "WIDE2-1", "WIDE2-2", "WIDE1-1", "None" };	// 1.2: the APRS path (GitHub #15)
-static const char *const v_pgalert[] = { "Light + sound", "Light", "Off" };	// 1.2: a new page (0 = the default, also for radios that saved before)
-static const char *const v_pgmode[] = { "POCSAG + FLEX", "POCSAG only", "FLEX only" };	// 1.3: which pager decoders run (0 = both, also for radios that saved before)
-static const char *const v_led[] = { "Off", "RX/TX", "RX/TX + blink", "All" };	// 1.7: "RX/TX" as in the next one	// (All: led.h, Copyright (C) 2026 Manuel - EA7JRS)	// 1.2: the top LED (GitHub #24)
-static const char *const v_alock[] = { "Off", "1 min", "2 min", "5 min", "10 min" };
-static const char *const v_pin[] = { "Off", "On" };
-static const char *const v_dlevel[] = { "Off", "Auto" };
-static const char *const v_scanres[] = { "Carrier", "5 s", "Stop" };
-static const char *const v_btrim[] = { "0", "+0.1 V", "+0.2 V", "+0.3 V", "-0.3 V", "-0.2 V", "-0.1 V" };
-static const char *const v_sk2[] = { "FM radio", "Flashlight", "Monitor", "Scan", "Call app", "S-meter", "Roam now" };
-static const char *const v_trim[] = { "0", "+1 ppm", "+2 ppm", "+3 ppm", "+4 ppm", "+5 ppm", "-5 ppm", "-4 ppm", "-3 ppm", "-2 ppm", "-1 ppm" };
-static const char *const v_bright[] = { "100%", "75%", "50%", "25%" };
-static const char *const v_dimmode[] = { "Dim", "Dim + signal", "Dark" };
-const char *const v_callch[] = { "441.000", "446.075", "446.500", "433.450" };
-static const char *const v_scanall[] = { "This zone", "My zones", "All zones" };	// 1.3: three (1 was "All zones": your zones)
-static const char *const v_sleep[] = { "Off", "15 min", "30 min", "1 h", "2 h" };	// 1.7: hours as Auto off writes them
-static const char *const v_track[] = { "Off", "Every 10 s", "Every 30 s", "Every 1 min", "Every 5 min" };
-static const char *const v_satalarm[] = { "Off", "5 min before", "10 min before" };
-static const char *const v_keyact[] = { "Default", "FM radio", "Flashlight", "Monitor", "Scan", "Call app", "S-meter", "VFO / channel", "Next zone",
-	"TX power", "Key lock", "Dual watch", "Text app", "GPS", "Weather", "Find channel", "Quick settings" };	// (16: PR #153)
+static const ui_value_t v_ctcss[] = { V_TEXT(VAL_OFF), V_RAW("67.0"), V_RAW("69.3"), V_RAW("71.9"), V_RAW("74.4"), V_RAW("77.0"), V_RAW("79.7"), V_RAW("82.5"), V_RAW("85.4"), V_RAW("88.5"),
+	V_RAW("91.5"), V_RAW("94.8"), V_RAW("97.4"), V_RAW("100.0"), V_RAW("103.5"), V_RAW("107.2"), V_RAW("110.9"), V_RAW("114.8"), V_RAW("118.8"), V_RAW("123.0"), V_RAW("127.3"), V_RAW("131.8"), V_RAW("136.5"),
+	V_RAW("141.3"), V_RAW("146.2"), V_RAW("150.0"), V_RAW("156.7"), V_RAW("159.8"), V_RAW("162.2"), V_RAW("165.5"), V_RAW("167.9"), V_RAW("171.3"), V_RAW("173.8"), V_RAW("177.3"), V_RAW("179.9"),
+	V_RAW("183.5"), V_RAW("186.2"), V_RAW("189.9"), V_RAW("192.8"), V_RAW("196.6"), V_RAW("199.5"), V_RAW("203.5"), V_RAW("206.5"), V_RAW("210.7"), V_RAW("218.1"), V_RAW("225.7"), V_RAW("229.1"),
+	V_RAW("233.6"), V_RAW("241.8"), V_RAW("250.3"), V_RAW("254.1") };
+static const ui_value_t v_pow[] = { V_TEXT(VAL_LOW), V_TEXT(VAL_MID), V_TEXT(VAL_HIGH) };
+static const ui_value_t v_light[] = { V_RAW("10 s"), V_RAW("30 s"), V_RAW("1 min"), V_RAW("5 min"), V_TEXT(VAL_ALWAYS) };
+static const ui_value_t v_beeplvl[] = { V_TEXT(VAL_MID), V_TEXT(VAL_LOW), V_TEXT(VAL_HIGH) };	// the beeps' level (GitHub bug 33; High: as before)
+static const ui_value_t v_onoff[] = { V_TEXT(VAL_OFF), V_TEXT(VAL_ON) };
+static const ui_value_t v_roger[] = { V_TEXT(VAL_OFF), V_TEXT(VAL_ON), V_TEXT(VAL_LONG), V_TEXT(VAL_ROGER_LOW), V_TEXT(VAL_MELODY) };	// 1.5 (Discord): longer, lower and three-note roger beeps
+static const ui_value_t v_onrev[] = { V_TEXT(VAL_ON), V_TEXT(VAL_OFF) };
+static const ui_value_t v_theme[] = { V_RAW("WaveX"), V_TEXT(VAL_NIGHT_RED), V_TEXT(VAL_BLACK_ORANGE), V_TEXT(VAL_THEME_LIGHT), V_TEXT(VAL_DEEP_SEA), V_TEXT(VAL_GRAPHITE), V_TEXT(VAL_CONTRAST), V_TEXT(VAL_PINK), V_TEXT(VAL_AUTO), V_TEXT(VAL_GREEN), V_TEXT(VAL_APRS_AUTO), V_TEXT(VAL_APRS_LIGHT), V_TEXT(VAL_APRS_DARK), V_TEXT(VAL_APRS_AMBER), V_TEXT(VAL_APRS_RED), V_TEXT(VAL_APRS_GREEN), V_TEXT(VAL_APRS_BLUE), V_TEXT(VAL_OUTDOOR) };	// 1.2: Green (Discord); APRS+: auto by the sun, light, dark, night in four colours
+static const ui_value_t v_region[] = { V_TEXT(VAL_AUTO), V_RAW("IARU R1"), V_RAW("IARU R2"), V_RAW("IARU R3") };	// the band plan for what sends by itself (region.c)
+static const ui_value_t v_apath[] = { V_RAW("WIDE1,2"), V_RAW("WIDE2-1"), V_RAW("WIDE2-2"), V_RAW("WIDE1-1"), V_TEXT(VAL_NONE) };	// 1.2: the APRS path (GitHub #15)
+static const ui_value_t v_pgalert[] = { V_TEXT(VAL_LIGHT_SOUND), V_TEXT(VAL_LIGHT), V_TEXT(VAL_OFF) };	// 1.2: a new page (0 = the default, also for radios that saved before)
+static const ui_value_t v_pgmode[] = { V_RAW("POCSAG + FLEX"), V_TEXT(VAL_POCSAG_ONLY), V_TEXT(VAL_FLEX_ONLY) };	// 1.3: which pager decoders run (0 = both, also for radios that saved before)
+static const ui_value_t v_led[] = { V_TEXT(VAL_OFF), V_RAW("RX/TX"), V_TEXT(VAL_RXTX_BLINK), V_TEXT(VAL_ALL) };	// 1.7: "RX/TX" as in the next one	// (All: led.h, Copyright (C) 2026 Manuel - EA7JRS)	// 1.2: the top LED (GitHub #24)
+static const ui_value_t v_alock[] = { V_TEXT(VAL_OFF), V_RAW("1 min"), V_RAW("2 min"), V_RAW("5 min"), V_RAW("10 min") };
+static const ui_value_t v_pin[] = { V_TEXT(VAL_OFF), V_TEXT(VAL_ON) };
+static const ui_value_t v_dlevel[] = { V_TEXT(VAL_OFF), V_TEXT(VAL_AUTO) };
+static const ui_value_t v_scanres[] = { V_TEXT(VAL_CARRIER), V_RAW("5 s"), V_TEXT(VAL_STOP) };
+static const ui_value_t v_btrim[] = { V_RAW("0"), V_RAW("+0.1 V"), V_RAW("+0.2 V"), V_RAW("+0.3 V"), V_RAW("-0.3 V"), V_RAW("-0.2 V"), V_RAW("-0.1 V") };
+static const ui_value_t v_sk2[] = { V_TEXT(VAL_FM_RADIO), V_TEXT(VAL_FLASHLIGHT), V_TEXT(VAL_MONITOR), V_TEXT(VAL_SCAN), V_TEXT(VAL_CALL_APP), V_TEXT(VAL_S_METER), V_TEXT(VAL_ROAM_NOW) };
+static const ui_value_t v_trim[] = { V_RAW("0"), V_RAW("+1 ppm"), V_RAW("+2 ppm"), V_RAW("+3 ppm"), V_RAW("+4 ppm"), V_RAW("+5 ppm"), V_RAW("-5 ppm"), V_RAW("-4 ppm"), V_RAW("-3 ppm"), V_RAW("-2 ppm"), V_RAW("-1 ppm") };
+static const ui_value_t v_bright[] = { V_RAW("100%"), V_RAW("75%"), V_RAW("50%"), V_RAW("25%") };
+static const ui_value_t v_dimmode[] = { V_TEXT(VAL_DIM), V_TEXT(VAL_DIM_SIGNAL), V_TEXT(VAL_DARK) };
+static const ui_value_t v_callch[] = { V_RAW("441.000"), V_RAW("446.075"), V_RAW("446.500"), V_RAW("433.450") };
+static const ui_value_t v_scanall[] = { V_TEXT(VAL_THIS_ZONE), V_TEXT(VAL_MY_ZONES), V_TEXT(VAL_ALL_ZONES) };	// 1.3: three (1 was "All zones": your zones)
+static const ui_value_t v_sleep[] = { V_TEXT(VAL_OFF), V_RAW("15 min"), V_RAW("30 min"), V_RAW("1 h"), V_RAW("2 h") };	// 1.7: hours as Auto off writes them
+static const ui_value_t v_track[] = { V_TEXT(VAL_OFF), V_TEXT(VAL_EVERY_10S), V_TEXT(VAL_EVERY_30S), V_TEXT(VAL_EVERY_1MIN), V_TEXT(VAL_EVERY_5MIN) };
+static const ui_value_t v_satalarm[] = { V_TEXT(VAL_OFF), V_TEXT(VAL_BEFORE_5MIN), V_TEXT(VAL_BEFORE_10MIN) };
+static const ui_value_t v_keyact[] = { V_TEXT(VAL_DEFAULT), V_TEXT(VAL_FM_RADIO), V_TEXT(VAL_FLASHLIGHT), V_TEXT(VAL_MONITOR), V_TEXT(VAL_SCAN), V_TEXT(VAL_CALL_APP), V_TEXT(VAL_S_METER), V_TEXT(VAL_VFO_CHANNEL), V_TEXT(VAL_NEXT_ZONE),
+	V_TEXT(PREF_POWER), V_TEXT(VAL_KEY_LOCK), V_TEXT(VAL_DUAL_WATCH), V_TEXT(VAL_TEXT_APP), V_RAW("GPS"), V_TEXT(VAL_WEATHER), V_TEXT(VAL_FIND_CHANNEL), V_TEXT(SETTINGS_QUICK) };	// (16: PR #153)
 // (thiccnugget, PR #204) SK1 hold and SK2 hold only: the same list, plus PTT B (kept last so Quick settings stays 16)
-static const char *const v_holdb[] = { "Default", "FM radio", "Flashlight", "Monitor", "Scan", "Call app", "S-meter", "VFO / channel", "Next zone",
-	"TX power", "Key lock", "Dual watch", "Text app", "GPS", "Weather", "Find channel", "Quick settings", "PTT B" };
+static const ui_value_t v_holdb[] = { V_TEXT(VAL_DEFAULT), V_TEXT(VAL_FM_RADIO), V_TEXT(VAL_FLASHLIGHT), V_TEXT(VAL_MONITOR), V_TEXT(VAL_SCAN), V_TEXT(VAL_CALL_APP), V_TEXT(VAL_S_METER), V_TEXT(VAL_VFO_CHANNEL), V_TEXT(VAL_NEXT_ZONE),
+	V_TEXT(PREF_POWER), V_TEXT(VAL_KEY_LOCK), V_TEXT(VAL_DUAL_WATCH), V_TEXT(VAL_TEXT_APP), V_RAW("GPS"), V_TEXT(VAL_WEATHER), V_TEXT(VAL_FIND_CHANNEL), V_TEXT(SETTINGS_QUICK), V_RAW("PTT B") };
 _Static_assert(sizeof v_keyact / sizeof v_keyact[0] == 17 && sizeof v_holdb / sizeof v_holdb[0] - 1 == ACT_PTTB, "PTT B is the extra SK hold");
 const uint32_t callch_hz[] = { 441000000, 446075000, 446500000, 433450000 };
-static const char *const v_apo[] = { "Off", "30 min", "1 h", "2 h", "4 h" };
+static const ui_value_t v_apo[] = { V_TEXT(VAL_OFF), V_RAW("30 min"), V_RAW("1 h"), V_RAW("2 h"), V_RAW("4 h") };
 // Time zones by name, with daylight saving worked out from the date (US and European rules)
 // 1.1.3: zones for the rest of the world (GitHub/Discord: no New Zealand), the first 11 as before (saved by number);
 // offsets in minutes (India +5:30, Adelaide +9:30, Newfoundland -3:30); daylight saving 3 Australia, 4 New Zealand
-static const char *const v_tz[] = { "Hawaii", "Alaska", "Pacific", "Mountain", "Arizona", "Central", "Eastern", "Atlantic", "UTC", "London", "Paris",
-	"Athens", "Moscow", "Dubai", "India", "Bangkok", "China", "Perth", "Tokyo", "Adelaide", "Sydney", "Brisbane", "Auckland",
-	"Newfoundland", "Brazil", "Azores", "Johannesburg", "UTC offset" };	// 1.3: the last one: any offset, typed (GitHub #29)
+static const ui_value_t v_tz[] = { V_TEXT(VAL_HAWAII), V_TEXT(VAL_ALASKA), V_TEXT(VAL_PACIFIC), V_TEXT(VAL_MOUNTAIN), V_TEXT(VAL_ARIZONA), V_TEXT(VAL_CENTRAL), V_TEXT(VAL_EASTERN), V_TEXT(VAL_ATLANTIC), V_RAW("UTC"), V_TEXT(VAL_LONDON), V_TEXT(VAL_PARIS),
+	V_TEXT(VAL_ATHENS), V_TEXT(VAL_MOSCOW), V_TEXT(VAL_DUBAI), V_TEXT(VAL_INDIA), V_TEXT(VAL_BANGKOK), V_TEXT(VAL_CHINA), V_TEXT(VAL_PERTH), V_TEXT(VAL_TOKYO), V_TEXT(VAL_ADELAIDE), V_TEXT(VAL_SYDNEY), V_TEXT(VAL_BRISBANE), V_TEXT(VAL_AUCKLAND),
+	V_TEXT(VAL_NEWFOUNDLAND), V_TEXT(VAL_BRAZIL), V_TEXT(VAL_AZORES), V_TEXT(VAL_JOHANNESBURG), V_TEXT(VAL_UTC_OFFSET) };	// 1.3: the last one: any offset, typed (GitHub #29)
 
 const int16_t tz_min[] = { -600, -540, -480, -420, -420, -360, -300, -240, 0, 0, 60,
 	120, 180, 240, 330, 420, 480, 480, 540, 570, 600, 600, 720, -210, -180, -60, 120, 0 };
@@ -103,17 +107,17 @@ char *put_utc_off(char *p, int m)		// "UTC+5:45", "UTC-3", "UTC"
 	if (m % 60) { *p++ = ':'; p = put_u(p, (uint32_t)m % 60, 2, '0'); }
 	*p = 0; return p;
 }
-static const char *const v_aprsf[] = { "144.390", "144.800", "145.175", "144.575", "144.640", "144.930", "145.570", "145.525", "145.825", "144.660", "144.620", "Custom" };	// 1.1.3: N. America, Europe, Australia, NZ, Japan, Argentina, Brazil, Thailand; the satellites (ISS), with the path ARISS,WIDE2-1; Japan at 1200 baud; South Korea
+static const ui_value_t v_aprsf[] = { V_RAW("144.390"), V_RAW("144.800"), V_RAW("145.175"), V_RAW("144.575"), V_RAW("144.640"), V_RAW("144.930"), V_RAW("145.570"), V_RAW("145.525"), V_RAW("145.825"), V_RAW("144.660"), V_RAW("144.620"), V_TEXT(VAL_CUSTOM) };	// 1.1.3: N. America, Europe, Australia, NZ, Japan, Argentina, Brazil, Thailand; the satellites (ISS), with the path ARISS,WIDE2-1; Japan at 1200 baud; South Korea
 static const uint32_t aprs_hz_of[] = { 144390000, 144800000, 145175000, 144575000, 144640000, 144930000, 145570000, 145525000, 145825000, 144660000, 144620000 };
 // 1.5.1 (GitHub #111): Custom, a frequency typed from 144.000 to 148.000 MHz (Settings > APRS, #). Kept in x[102..103]:
 // kHz above 144.000 plus one (1..4001), 0 none typed. (x[102..103] were never used: the PC tools leave x[64..103] alone)
 uint32_t aprs_custom_khz(void) { uint32_t v = (uint32_t)saved.x[102] | (uint32_t)saved.x[103] << 8; return v >= 1 && v <= 4001 ? 144000 + v - 1 : 0; }
 void aprs_custom_set(uint32_t khz) { uint32_t v = khz >= 144000 && khz <= 148000 ? khz - 144000 + 1 : 0; saved.x[102] = (uint8_t)v; saved.x[103] = (uint8_t)(v >> 8); }
 static uint8_t aprsf_last;			// the last list value chosen, for a Custom left without a frequency
-static const char *const v_cbreg[] = { "US AM", "CEPT FM", "PL AM", "PL FM", "UK FM" };	// 1.1.3: CB receive (US/CEPT in AM, CEPT in FM, Poland, UK 27/81)
-static const char *const v_kissf[] = { "APRS", "Channel" };	// EA7JRS (PR #107): where KISS works (Winlink: the channel tuned)
-static const char *const v_showhide[] = { "On", "Off" };	// (shown / hidden)
-static const char *const v_hours[] = { "12 h", "24 h" };
+static const ui_value_t v_cbreg[] = { V_RAW("US AM"), V_RAW("CEPT FM"), V_RAW("PL AM"), V_RAW("PL FM"), V_RAW("UK FM") };	// 1.1.3: CB receive (US/CEPT in AM, CEPT in FM, Poland, UK 27/81)
+static const ui_value_t v_kissf[] = { V_RAW("APRS"), V_TEXT(SETTINGS_CHANNEL) };	// EA7JRS (PR #107): where KISS works (Winlink: the channel tuned)
+static const ui_value_t v_showhide[] = { V_TEXT(VAL_ON), V_TEXT(VAL_OFF) };	// (shown / hidden)
+static const ui_value_t v_hours[] = { V_RAW("12 h"), V_RAW("24 h") };
 // DCS: the 104 standard codes (octal), normal then inverted: "023N" ... "754I"
 const uint16_t dcs_codes[104] = { 023, 025, 026, 031, 032, 036, 043, 047, 051, 053, 054, 065, 071, 072, 073, 074,
 	0114, 0115, 0116, 0122, 0125, 0131, 0132, 0134, 0143, 0145, 0152, 0155, 0156, 0162, 0165, 0172, 0174, 0205, 0212,
@@ -125,7 +129,6 @@ static char dcs_txt[209][6];
 static const char *v_dcs[209];
 static void dcs_names(void)
 {
-	v_dcs[0] = "Off";
 	for (int i = 0; i < 208; i++) {
 		uint16_t c = dcs_codes[i % 104];
 		char *t = dcs_txt[i + 1];
@@ -134,38 +137,38 @@ static void dcs_names(void)
 		v_dcs[i + 1] = t;
 	}
 }
-const char *const v_offs[] = { "Off", "+600k", "-600k", "+5M", "-5M", "+7.6M", "-7.6M", "+1.6M", "-1.6M", "+3M", "-3M", "+12M", "-12M", "Custom" };
+static const ui_value_t v_offs[] = { V_TEXT(VAL_OFF), V_RAW("+600k"), V_RAW("-600k"), V_RAW("+5M"), V_RAW("-5M"), V_RAW("+7.6M"), V_RAW("-7.6M"), V_RAW("+1.6M"), V_RAW("-1.6M"), V_RAW("+3M"), V_RAW("-3M"), V_RAW("+12M"), V_RAW("-12M"), V_TEXT(VAL_CUSTOM) };
 const int32_t offs_hz[] = { 0, 600000, -600000, 5000000, -5000000, 7600000, -7600000, 1600000, -1600000, 3000000, -3000000, 12000000, -12000000, 0 };
 int32_t custom_offs(void) { int32_t v; memcpy(&v, &saved.x[126], 4); return v == -1 ? 0 : v; }	// 1.1: a typed offset (x[126..129])
 uint32_t custom_tg(void) { uint32_t v; memcpy(&v, &saved.x[130], 4); return v == 0xFFFFFFFFu ? 0 : v; }	// 1.1: a typed talk group (x[130..133])
-static const char *const v_tot[] = { "Off", "30 s", "1 min", "2 min", "3 min", "5 min" };
+static const ui_value_t v_tot[] = { V_TEXT(VAL_OFF), V_RAW("30 s"), V_RAW("1 min"), V_RAW("2 min"), V_RAW("3 min"), V_RAW("5 min") };
 const uint16_t tot_s[] = { 0, 30, 60, 120, 180, 300 };
-static const char *const v_mic[] = { "0", "1", "2", "3", "4", "5", "6", "7" };	// stock's mic levels
+static const ui_value_t v_mic[] = { V_RAW("0"), V_RAW("1"), V_RAW("2"), V_RAW("3"), V_RAW("4"), V_RAW("5"), V_RAW("6"), V_RAW("7") };	// stock's mic levels
 static const uint8_t mic_db[] = { 7, 8, 9, 10, 11, 18, 19, 20 };		// their gains (stock's table at 0x030AEB60)
 // EA7JRS (#76): the digital modes' own mic gain (or FM's), and the decoded voice's fixed gain with the AGC off
-static const char *const v_micd[] = { "As FM", "0", "1", "2", "3", "4", "5", "6", "7" };
-static const char *const v_drxg[] = { "0 dB", "+3 dB", "+6 dB", "+9 dB", "+12 dB", "-6 dB", "-3 dB" };
-static const char *const v_hipow[] = { "Full", "5 W" };		// 1.5 (PR #86, EA7JRS): what High gives (Full as stock)
-static const char *const v_fmrx[] = { "0 dB", "+3 dB", "+6 dB", "-6 dB", "-3 dB" };	// 1.5 (#76): FM receive gain
+static const ui_value_t v_micd[] = { V_TEXT(VAL_AS_FM), V_RAW("0"), V_RAW("1"), V_RAW("2"), V_RAW("3"), V_RAW("4"), V_RAW("5"), V_RAW("6"), V_RAW("7") };
+static const ui_value_t v_drxg[] = { V_RAW("0 dB"), V_RAW("+3 dB"), V_RAW("+6 dB"), V_RAW("+9 dB"), V_RAW("+12 dB"), V_RAW("-6 dB"), V_RAW("-3 dB") };
+static const ui_value_t v_hipow[] = { V_TEXT(VAL_FULL), V_RAW("5 W") };		// 1.5 (PR #86, EA7JRS): what High gives (Full as stock)
+static const ui_value_t v_fmrx[] = { V_RAW("0 dB"), V_RAW("+3 dB"), V_RAW("+6 dB"), V_RAW("-6 dB"), V_RAW("-3 dB") };	// 1.5 (#76): FM receive gain
 static const int8_t fmrx_db[] = { 0, 3, 6, -6, -3 };
-static const char *const v_roglvl[] = { "High", "Mid", "Low" };	// 1.5 (Discord): how loud the roger tones go out
-static const char *const v_txtfmt[] = { "Standard", "ETSI", "Motorola" };	// 1.5 (#75): the DMR text format sent (any is read)
+static const ui_value_t v_roglvl[] = { V_TEXT(VAL_HIGH), V_TEXT(VAL_MID), V_TEXT(VAL_LOW) };	// 1.5 (Discord): how loud the roger tones go out
+static const ui_value_t v_txtfmt[] = { V_TEXT(VAL_STANDARD), V_RAW("ETSI"), V_RAW("Motorola") };	// 1.5 (#75): the DMR text format sent (any is read)
 static const int8_t drxg_db[] = { 0, 3, 6, 9, 12, -6, -3 };
-static const char *const v_vox[] = { "Off", "1", "2", "3", "4", "5" };
-static const char *const v_trunk[] = { "Off", "All calls", "My group" };
+static const ui_value_t v_vox[] = { V_TEXT(VAL_OFF), V_RAW("1"), V_RAW("2"), V_RAW("3"), V_RAW("4"), V_RAW("5") };
+static const ui_value_t v_trunk[] = { V_TEXT(VAL_OFF), V_TEXT(VAL_ALL_CALLS), V_TEXT(VAL_MY_GROUP) };
 // EA7JRS (#66): roaming keeping your talk group; its level and wait; the DTMF dialer's lead-in (the first is the default)
-static const char *const v_roam[] = { "Off", "On", "Keep TG" };
-static const char *const v_roamlvl[] = { "-105 dBm", "-100 dBm", "-95 dBm", "-90 dBm", "-115 dBm", "-110 dBm" };
+static const ui_value_t v_roam[] = { V_TEXT(VAL_OFF), V_TEXT(VAL_ON), V_TEXT(VAL_KEEP_TG) };
+static const ui_value_t v_roamlvl[] = { V_RAW("-105 dBm"), V_RAW("-100 dBm"), V_RAW("-95 dBm"), V_RAW("-90 dBm"), V_RAW("-115 dBm"), V_RAW("-110 dBm") };
 static const int8_t roamlvl_dbm[] = { -105, -100, -95, -90, -115, -110 };
-static const char *const v_roamt[] = { "20 s", "30 s", "1 min", "2 min", "5 s", "10 s" };
+static const ui_value_t v_roamt[] = { V_RAW("20 s"), V_RAW("30 s"), V_RAW("1 min"), V_RAW("2 min"), V_RAW("5 s"), V_RAW("10 s") };
 static const uint16_t roamt_s[] = { 20, 30, 60, 120, 5, 10 };
-static const char *const v_dtmflead[] = { "0.3 s", "0.5 s", "0.8 s", "1 s", "1.5 s", "2 s" };
+static const ui_value_t v_dtmflead[] = { V_RAW("0.3 s"), V_RAW("0.5 s"), V_RAW("0.8 s"), V_RAW("1 s"), V_RAW("1.5 s"), V_RAW("2 s") };
 const uint16_t dtmflead_ms[] = { 300, 500, 800, 1000, 1500, 2000 };
-static const char *const v_mdc[] = { "Off", "Start", "End", "Both" };
-const char *const v_mode[] = { "FM", "DMR", "NXDN", "P25", "NXDN96", "dPMR", "YSF", "M17", "D-STAR", "SSB (RX)", "AM (RX)" };	// 1.3: AM (receive, GitHub #35); 1.5: the receive-only ones say so (GitHub #75); 1.7: dPMR transmits
-static const char *const v_cc[] = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15" };
-static const char *const v_ts[] = { "TS 1", "TS 2" };
-static const char *const v_tg[] = { "91", "93", "3100", "92", "95", "8", "9", "2", "310", "311", "9990", "9998", "Custom" };
+static const ui_value_t v_mdc[] = { V_TEXT(VAL_OFF), V_TEXT(VAL_START), V_TEXT(VAL_END), V_TEXT(VAL_BOTH) };
+static const ui_value_t v_mode[] = { V_RAW("FM"), V_RAW("DMR"), V_RAW("NXDN"), V_RAW("P25"), V_RAW("NXDN96"), V_RAW("dPMR"), V_RAW("YSF"), V_RAW("M17"), V_RAW("D-STAR"), V_RAW("SSB (RX)"), V_RAW("AM (RX)") };	// 1.3: AM (receive, GitHub #35); 1.5: the receive-only ones say so (GitHub #75); 1.7: dPMR transmits
+static const ui_value_t v_cc[] = { V_RAW("0"), V_RAW("1"), V_RAW("2"), V_RAW("3"), V_RAW("4"), V_RAW("5"), V_RAW("6"), V_RAW("7"), V_RAW("8"), V_RAW("9"), V_RAW("10"), V_RAW("11"), V_RAW("12"), V_RAW("13"), V_RAW("14"), V_RAW("15") };
+static const ui_value_t v_ts[] = { V_RAW("TS 1"), V_RAW("TS 2") };
+static const ui_value_t v_tg[] = { V_RAW("91"), V_RAW("93"), V_RAW("3100"), V_RAW("92"), V_RAW("95"), V_RAW("8"), V_RAW("9"), V_RAW("2"), V_RAW("310"), V_RAW("311"), V_RAW("9990"), V_RAW("9998"), V_TEXT(VAL_CUSTOM) };
 const uint32_t tg_ids[] = { 91, 93, 3100, 92, 95, 8, 9, 2, 310, 311, 9990, 9998, 0 };
 static setting_t settings[NSET] = {
 	[SET_MODE] = { TXT_PREF_MODE, IC_RADIO, C_BLUE, 11, v_mode, 0 },
@@ -234,7 +237,7 @@ static setting_t settings[NSET] = {
 	[SET_TEXTBG] = { TXT_PREF_TEXTBG, IC_CHAT, C_PURPLE, 2, v_onoff, 0 },
 	[SET_MDC] = { TXT_PREF_MDC, IC_CHAT, C_ORANGE, 4, v_mdc, 0 },
 	[SET_PERMIT] = { TXT_PREF_PERMIT, IC_FM, C_TEAL, 2, v_onoff, 0 },
-	[SET_PORT] = { TXT_PREF_PORT, IC_RADIO, C_BLUE, PORT_N, port_names, 0 },
+	[SET_PORT] = { TXT_PREF_PORT, IC_RADIO, C_BLUE, PORT_N, v_port, 0 },
 	[SET_TRUNK] = { TXT_PREF_TRUNK, IC_REPEAT, C_ORANGE, 3, v_trunk, 0 },
 	[SET_ROAM] = { TXT_PREF_ROAM, IC_REPEAT, C_TEAL, 3, v_roam, 0 },	// EA7JRS (#66): Off / On / Keep TG
 	[SET_ROAMLVL] = { TXT_PREF_ROAMLVL, IC_REPEAT, C_TEAL, 6, v_roamlvl, 0 },	// EA7JRS (#66): the repeater counts as gone under this
@@ -415,7 +418,6 @@ ui_preference_effect_t ui_preferences_apply(int i, int restoring)	// a row's val
 void settings_restore(void)	// at power-on: the saved values (if any) to every row
 {
 	dcs_names();
-	settings[SET_DCS].values = settings[SET_RDCS].values = v_dcs;
 	// 1.3: the rows from "APRS path" on were kept at x[230..], inside waypoint 1 (x[254] 3: moved). 1.2 had one row
 	// there, the 1.2.1 test builds five. If nothing but those rows is in waypoint 1, it is emptied again.
 	if (saved.x[254] < 3 && saved.v[0] != 0xFF) {
@@ -472,4 +474,24 @@ int ui_gps_on(void) { return settings[SET_GPS].v; }
 
 
 setting_t *ui_setting(int i) { return &settings[i]; }
+const char *ui_setting_value(int row, unsigned value)
+{
+    if ((unsigned)row >= NSET) return "";
+
+    const setting_t *s = ui_setting(row);
+    if (value >= s->n) return "";
+
+    if (row == SET_DCS || row == SET_RDCS) {
+        if (value == 0) return ui_tr(TXT_VAL_OFF);
+        return v_dcs[value] ? v_dcs[value] : "";
+    }
+
+    if (!s->values) return "";
+
+    const ui_value_t *option = &s->values[value];
+
+    return option->literal
+        ? option->literal
+        : ui_tr(option->text_id);
+}
 uint8_t ui_aprs_last_preset(void) { return aprsf_last; }

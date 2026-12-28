@@ -62,7 +62,7 @@ void scan_draw_part(int full)
 		gfx_text_c(&f_tiny, SAFE_W / 2, 286, "Home: # scan, * skips a channel", C_DIM, C_BG);
 	}
 	gfx_round(CARD_X, 124, CARD_W, 130, 14, C_CARD, C_BG);
-	if (radio_is_vfo()) { p = put_s(t, "VFO band, "); p = put_s(p, v_step[ui_setting(SET_STEP)->v]); put_s(p, " steps"); }
+	if (radio_is_vfo()) { p = put_s(t, "VFO band, "); p = put_s(p, ui_setting_value(SET_STEP, ui_setting(SET_STEP)->v)); put_s(p, " steps"); }
 	else { p = put_s(t, "Zone "); strncpy(p, zone_name(radio_zone()), 14); p[14] = 0; }
 	gfx_text(&f_small, 16, 132, t, C_DIM, C_CARD);
 	gfx_text(&f_med, 16, 156, rv.name, C_TEXT, C_CARD);

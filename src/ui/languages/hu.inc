@@ -1,12 +1,12 @@
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // COMMON UI ELEMENTS
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 //
 
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // LAUNCHER
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 LANG_TEXT(APP_DIGITAL,      "DIGITÁLIS")
 LANG_TEXT(APP_SCOPE,        "SPEKTRUM")
@@ -36,15 +36,15 @@ LANG_TEXT(APP_TEXT,         "SZÖVEG")
 LANG_TEXT(APP_RADIO,        "RÁDIÓ")
 LANG_TEXT(APP_SETUP,        "BEÁLLÍTÁSOK")
 
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // HOME SCREEN
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 //
 
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // SETTINGS
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 LANG_TEXT(SETTINGS_LANGUAGE,        "Nyelv")
 LANG_TEXT(SETTINGS_LANGUAGE_HINT,   "OK: váltás   #: angol")
@@ -63,9 +63,9 @@ LANG_TEXT(SETTINGS_DCS,             "DCS")
 LANG_TEXT(SETTINGS_QUICK,           "Gyorsbeállítások")
 LANG_TEXT(SETTINGS_MORE,            "További opciók")
 
-// ==================================================
-// Individual setting names
-// ==================================================
+    // ==================================================
+    // Individual setting names
+    // ==================================================
 
 LANG_TEXT(PREF_MODE,          "Üzemmód")
 LANG_TEXT(PREF_SQ,            "Zajzár")
@@ -155,56 +155,167 @@ LANG_TEXT(PREF_ABOUT,         "Névjegy")
 LANG_TEXT(PREF_ZCARD,         "Zónanév")
 LANG_TEXT(PREF_KISSF,         "KISS frekv.")
 
-// ==================================================
+    // ==================================================
+    // Selectable setting values
+    // ==================================================
+
+LANG_TEXT(VAL_NARROW,               "Keskeny")
+LANG_TEXT(VAL_WIDE,                 "Széles")
+LANG_TEXT(VAL_OFF,                  "Ki")
+LANG_TEXT(VAL_LOW,                  "Alacsony")
+LANG_TEXT(VAL_MID,                  "Közepes")
+LANG_TEXT(VAL_HIGH,                 "Magas")
+LANG_TEXT(VAL_ALWAYS,               "Mindig")
+LANG_TEXT(VAL_ON,                   "Be")
+LANG_TEXT(VAL_LONG,                 "Hosszú")
+LANG_TEXT(VAL_ROGER_LOW,            "Mély")
+LANG_TEXT(VAL_MELODY,               "Dallam")
+LANG_TEXT(VAL_NIGHT_RED,            "Éjjeli vörös")
+LANG_TEXT(VAL_BLACK_ORANGE,         "Fekete/narancs")
+LANG_TEXT(VAL_THEME_LIGHT,          "Világos")
+LANG_TEXT(VAL_DEEP_SEA,             "Mélytenger")
+LANG_TEXT(VAL_GRAPHITE,             "Grafit")
+LANG_TEXT(VAL_CONTRAST,             "Kontraszt")
+LANG_TEXT(VAL_PINK,                 "Rózsaszín")
+LANG_TEXT(VAL_AUTO,                 "Auto")
+LANG_TEXT(VAL_GREEN,                "Zöld")
+LANG_TEXT(VAL_APRS_AUTO,            "APRS+ auto")
+LANG_TEXT(VAL_APRS_LIGHT,           "APRS+ világos")
+LANG_TEXT(VAL_APRS_DARK,            "APRS+ sötét")
+LANG_TEXT(VAL_APRS_AMBER,           "APRS+ borostyán")
+LANG_TEXT(VAL_APRS_RED,             "APRS+ piros")
+LANG_TEXT(VAL_APRS_GREEN,           "APRS+ zöld")
+LANG_TEXT(VAL_APRS_BLUE,            "APRS+ kék")
+LANG_TEXT(VAL_OUTDOOR,              "Kültéri")
+LANG_TEXT(VAL_NONE,                 "Nincs")
+LANG_TEXT(VAL_LIGHT_SOUND,          "Fény + hang")
+LANG_TEXT(VAL_LIGHT,                "Fény")
+LANG_TEXT(VAL_POCSAG_ONLY,          "Csak POCSAG")
+LANG_TEXT(VAL_FLEX_ONLY,            "Csak FLEX")
+LANG_TEXT(VAL_RXTX_BLINK,           "RX/TX + villogás")
+LANG_TEXT(VAL_ALL,                  "Mind")
+LANG_TEXT(VAL_CARRIER,              "Vivőjel")
+LANG_TEXT(VAL_STOP,                 "Leállítás")
+LANG_TEXT(VAL_FM_RADIO,             "FM rádió")
+LANG_TEXT(VAL_FLASHLIGHT,           "Zseblámpa")
+LANG_TEXT(VAL_MONITOR,              "Monitor")
+LANG_TEXT(VAL_SCAN,                 "Keresés")
+LANG_TEXT(VAL_CALL_APP,             "Hívás")
+LANG_TEXT(VAL_S_METER,              "S-mérő")
+LANG_TEXT(VAL_ROAM_NOW,             "Roaming most")
+LANG_TEXT(VAL_DIM,                  "Halvány")
+LANG_TEXT(VAL_DIM_SIGNAL,           "Halvány + jel")
+LANG_TEXT(VAL_DARK,                 "Sötét")
+LANG_TEXT(VAL_THIS_ZONE,            "Ez a zóna")
+LANG_TEXT(VAL_MY_ZONES,             "Saját zónák")
+LANG_TEXT(VAL_ALL_ZONES,            "Minden zóna")
+LANG_TEXT(VAL_EVERY_10S,            "10 mp-enként")
+LANG_TEXT(VAL_EVERY_30S,            "30 mp-enként")
+LANG_TEXT(VAL_EVERY_1MIN,           "Percenként")
+LANG_TEXT(VAL_EVERY_5MIN,           "5 percenként")
+LANG_TEXT(VAL_BEFORE_5MIN,          "5 perccel előtte")
+LANG_TEXT(VAL_BEFORE_10MIN,         "10 perccel előtte")
+LANG_TEXT(VAL_DEFAULT,              "Alapértelmezett")
+LANG_TEXT(VAL_VFO_CHANNEL,          "VFO / csatorna")
+LANG_TEXT(VAL_NEXT_ZONE,            "Következő zóna")
+LANG_TEXT(VAL_KEY_LOCK,             "Billentyűzár")
+LANG_TEXT(VAL_DUAL_WATCH,           "Kettős figyelés")
+LANG_TEXT(VAL_TEXT_APP,             "Üzenetek")
+LANG_TEXT(VAL_WEATHER,              "Időjárás")
+LANG_TEXT(VAL_FIND_CHANNEL,         "Csatornakeresés")
+LANG_TEXT(VAL_HAWAII,               "Hawaii")
+LANG_TEXT(VAL_ALASKA,               "Alaszka")
+LANG_TEXT(VAL_PACIFIC,              "Csendes-óceáni")
+LANG_TEXT(VAL_MOUNTAIN,             "Hegyi")
+LANG_TEXT(VAL_ARIZONA,              "Arizona")
+LANG_TEXT(VAL_CENTRAL,              "Középső")
+LANG_TEXT(VAL_EASTERN,              "Keleti")
+LANG_TEXT(VAL_ATLANTIC,             "Atlanti")
+LANG_TEXT(VAL_LONDON,               "London")
+LANG_TEXT(VAL_PARIS,                "Párizs")
+LANG_TEXT(VAL_ATHENS,               "Athén")
+LANG_TEXT(VAL_MOSCOW,               "Moszkva")
+LANG_TEXT(VAL_DUBAI,                "Dubaj")
+LANG_TEXT(VAL_INDIA,                "India")
+LANG_TEXT(VAL_BANGKOK,              "Bangkok")
+LANG_TEXT(VAL_CHINA,                "Kína")
+LANG_TEXT(VAL_PERTH,                "Perth")
+LANG_TEXT(VAL_TOKYO,                "Tokió")
+LANG_TEXT(VAL_ADELAIDE,             "Adelaide")
+LANG_TEXT(VAL_SYDNEY,               "Sydney")
+LANG_TEXT(VAL_BRISBANE,             "Brisbane")
+LANG_TEXT(VAL_AUCKLAND,             "Auckland")
+LANG_TEXT(VAL_NEWFOUNDLAND,         "Új-Fundland")
+LANG_TEXT(VAL_BRAZIL,               "Brazília")
+LANG_TEXT(VAL_AZORES,               "Azori-szigetek")
+LANG_TEXT(VAL_JOHANNESBURG,         "Johannesburg")
+LANG_TEXT(VAL_UTC_OFFSET,           "UTC-eltolás")
+LANG_TEXT(VAL_CUSTOM,               "Egyéni")
+LANG_TEXT(VAL_AS_FM,                "FM szerint")
+LANG_TEXT(VAL_FULL,                 "Teljes")
+LANG_TEXT(VAL_STANDARD,             "Szabványos")
+LANG_TEXT(VAL_ALL_CALLS,            "Minden hívás")
+LANG_TEXT(VAL_MY_GROUP,             "Saját csoport")
+LANG_TEXT(VAL_KEEP_TG,              "TG megtartása")
+LANG_TEXT(VAL_START,                "Kezdet")
+LANG_TEXT(VAL_END,                  "Vége")
+LANG_TEXT(VAL_BOTH,                 "Mindkettő")
+LANG_TEXT(VAL_PC_LINK,              "PC-kapcsolat")
+LANG_TEXT(VAL_HOTSPOT,              "Hotspot")
+LANG_TEXT(VAL_NMEA_OUT,             "NMEA ki")
+LANG_TEXT(VAL_NETWORK,              "Hálózat")
+LANG_TEXT(VAL_AUTO_REGION_PREFIX,   "Auto: R")
+
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // DIGITAL MODES
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 //
 
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // CHANNELS AND ZONES
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 //
 
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // CONTACTS
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 //
 
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // MESSAGES
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 //
 
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // APRS
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 //
 
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // GPS
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 //
 
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // TOOLS
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 //
 
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // DIAGNOSTICS
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 //
 
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // GAMES
-// ==================================================
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 //

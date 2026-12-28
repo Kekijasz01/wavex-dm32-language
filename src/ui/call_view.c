@@ -99,7 +99,7 @@ static void cl_number(void)
 		gfx_text_c(&f_med, SAFE_W / 2, 44, "Enter a DMR ID", C_SEP, C_BG);
 		// 1.5 (GitHub #75): this calls another WaveX radio, direct on the call channel (not through a hotspot or a network)
 		char *p = put_s(t, saved.dmr_id ? "WaveX to WaveX, direct on " : "Set your DMR ID in Contacts");
-		if (saved.dmr_id) put_s(p, v_callch[ui_setting(SET_CALLCH)->v]);
+		if (saved.dmr_id) put_s(p, ui_setting_value(SET_CALLCH, ui_setting(SET_CALLCH)->v));
 		gfx_text_c(&f_tiny, SAFE_W / 2, 77, t, saved.dmr_id ? C_DIM : C_ORANGE, C_BG);
 	}
 }

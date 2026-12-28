@@ -136,7 +136,7 @@ static const char *set_text(int i, const char **val, int *icon, color_t *col)
 	*icon = st->icon; *col = st->color;
 	if (set_id(i) == SET_TZ && st->v == TZ_CUSTOM) { put_utc_off(tzs, tz_custom()); *val = tz_custom() ? tzs + 3 : tzs; }	// 1.3: the offset itself ("+5:45")
 	else if (set_id(i) == SET_APRSF && st->v == APRS_CUSTOM && aprs_custom_khz()) { uint32_t k = aprs_custom_khz(); char *q = put_u(rs, k / 1000, 1, ' '); *q++ = '.'; put_u(q, k % 1000, 3, '0'); *val = rs; }	// 1.5.1 (#111): "144.630"
-	else if (set_id(i) == SET_REGION && !st->v) { char *q = put_s(rs, "Auto: R"); *q++ = (char)('0' + ui_region()); *q = 0; *val = rs; }
+	else if (set_id(i) == SET_REGION && !st->v) { char *q = put_s(rs, ui_tr(TXT_VAL_AUTO_REGION_PREFIX)); *q++ = (char)('0' + ui_region()); *q = 0; *val = rs; }
 	// 1.7: a talk group or an offset typed in shows itself, as the UTC offset and the APRS frequency do (they said "Custom")
 	else if (set_id(i) == SET_TG && st->v == TG_CUSTOM && custom_tg()) { put_u(cs, custom_tg(), 1, ' '); *val = cs; }
 	else if (set_id(i) == SET_OFFS && st->v == OFFS_CUSTOM && custom_offs()) {	// "+7.625M", "-600k", as the list's values
@@ -151,9 +151,9 @@ static const char *set_text(int i, const char **val, int *icon, color_t *col)
 		if (!t) *q++ = '0'; else { *q++ = t < 0 ? '-' : '+'; q = put_u(q, (uint32_t)(a / 10), 1, ' '); *q++ = '.'; *q++ = (char)('0' + a % 10); }
 		*q = 0; *val = trs;
 	}
-	else if (st->n) *val = st->values[st->v];
-	else if (set_id(i) == SET_CTCSSM) *val = ui_setting(SET_RTONE)->v || ui_setting(SET_TONE)->v ? "On" : "Off";
-	else if (set_id(i) == SET_DCSM) *val = ui_setting(SET_RDCS)->v || ui_setting(SET_DCS)->v ? "On" : "Off";
+	else if (st->n) *val = ui_setting_value(set_id(i), st->v);
+	else if (set_id(i) == SET_CTCSSM) *val = ui_setting(SET_RTONE)->v || ui_setting(SET_TONE)->v ? ui_tr(TXT_VAL_ON) : ui_tr(TXT_VAL_OFF);
+	else if (set_id(i) == SET_DCSM) *val = ui_setting(SET_RDCS)->v || ui_setting(SET_DCS)->v ? ui_tr(TXT_VAL_ON) : ui_tr(TXT_VAL_OFF);
 	return ui_tr(st->name_id);
 }
 // 1.5 (Discord: "the same font size for all lists"): the rows on screen all in one size, the big one when every name
@@ -259,7 +259,7 @@ static void set_hint(void)	// the keys, under the rows (1.5: the Time zone row's
 		id == SET_CTCSSM || id == SET_DCSM ? "OK: open   #: both off" : t;	// 1.7: these two open a page
 	if (h == t) {	// 1.7: what # sets on this row, its first value ("#: off" was wrong for Mode, Squelch, Theme...)
 		char *p = put_s(t, "OK P2: next   P1: back one");
-		if (id >= 0 && id < NSET && ui_setting(id)->n && ui_setting(id)->values) { char *q = put_s(p, "   #: "); put_s(q, ui_setting(id)->values[0]); if (gfx_text_w(&f_tiny, t) > SAFE_W - 8) *p = 0; }
+		if (id >= 0 && id < NSET && ui_setting(id)->n) { char *q = put_s(p, "   #: "); put_s(q, ui_setting_value(id, 0)); if (gfx_text_w(&f_tiny, t) > SAFE_W - 8) *p = 0; }
 	}
 	gfx_text_box(&f_tiny, 0, GRP_Y + ROWS * ROW_H + 4, SAFE_W, 18, (SAFE_W - gfx_text_w(&f_tiny, h)) / 2, 2, h, C_DIM, C_BG);
 }

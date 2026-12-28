@@ -175,7 +175,7 @@ void tone_draw(int full)
 	gfx_text_c(&f_small, SAFE_W / 2, 60, t, C_DIM, C_CARD);
 	if (tonefind.kind == 1) {
 		gfx_text_c(&f_small, SAFE_W / 2, 92, "CTCSS found", C_GREEN, C_CARD);
-		p = put_s(t, v_ctcss[tonefind.index]); put_s(p, " Hz");
+		p = put_s(t, ui_setting_value(SET_TONE, tonefind.index)); put_s(p, " Hz");
 		gfx_text_c(&f_big, SAFE_W / 2, 116, t, C_TEXT, C_CARD);
 	} else if (tonefind.kind == 2) {
 		gfx_text_c(&f_small, SAFE_W / 2, 92, "DCS found", C_GREEN, C_CARD);
@@ -245,7 +245,7 @@ void tone_tick(uint32_t ms)
 	{	// what each of the two hears, small (a photo of this line tells why, if the result is wrong)
 		static const char hx[] = "0123456789ABCDEF"; char t[48], *p = t; uint16_t a = rf_reg(0x68), b = rf_reg(0x69);
 		p = put_s(p, "chip "); for (int s = 12; s >= 0; s -= 4) *p++ = hx[a >> s & 15]; *p++ = ' '; for (int s = 12; s >= 0; s -= 4) *p++ = hx[b >> s & 15];
-		p = put_s(p, "  audio "); p = put_s(p, tonefind.heard ? v_ctcss[tonefind.heard] : "-"); *p++ = ' '; p = put_fix(p, tonefind.hshare, 0); *p++ = '%'; *p = 0;
+		p = put_s(p, "  audio "); p = put_s(p, tonefind.heard ? ui_setting_value(SET_TONE, tonefind.heard) : "-"); *p++ = ' '; p = put_fix(p, tonefind.hshare, 0); *p++ = '%'; *p = 0;
 		gfx_fill(0, 268, SAFE_W, 14, C_BG); gfx_text_c(&f_tiny, SAFE_W / 2, 270, t, C_GROUP, C_BG);
 	}
 	int d = rf_level();
