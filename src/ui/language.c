@@ -1,7 +1,12 @@
 #include "language.h"
+#include "settings.h"
 
-//static ui_language_t current_language = UI_LANG_EN;
-static ui_language_t current_language = UI_LANG_HU;
+#define LANGUAGE_BYTE  150
+#define LANGUAGE_SHIFT 5
+#define LANGUAGE_MASK  0xE0u
+
+_Static_assert(UI_LANG_COUNT <= 8,
+               "Too many languages for saved setting");
 
 // English translations
 static const char *const english[TXT_COUNT] = {
@@ -19,15 +24,32 @@ static const char *const hungarian[TXT_COUNT] = {
 
 void ui_language_set(ui_language_t language)
 {
-    if ((unsigned)language < UI_LANG_COUNT)
-        current_language = language;
-    else
-        current_language = UI_LANG_EN;
+    if ((unsigned)language >= UI_LANG_COUNT)
+        language = UI_LANG_EN;
+
+    uint8_t old = saved.x[LANGUAGE_BYTE];
+
+    uint8_t updated = (uint8_t)(
+        (old & ~LANGUAGE_MASK) |
+        ((unsigned)language << LANGUAGE_SHIFT)
+    );
+
+    if (old != updated) {
+        saved.x[LANGUAGE_BYTE] = updated;
+        settings_dirty();
+    }
 }
 
 ui_language_t ui_language_get(void)
 {
-    return current_language;
+    unsigned language =
+        (saved.x[LANGUAGE_BYTE] & LANGUAGE_MASK)
+        >> LANGUAGE_SHIFT;
+
+    if (language >= UI_LANG_COUNT)
+        return UI_LANG_EN;
+
+    return (ui_language_t)language;
 }
 
 const char *ui_tr(ui_text_id_t id)
@@ -37,7 +59,7 @@ const char *ui_tr(ui_text_id_t id)
 
     const char *text;
 
-    if (current_language == UI_LANG_HU)
+    if (ui_language_get() == UI_LANG_HU)
         text = hungarian[id];
     else
         text = english[id];

@@ -21,12 +21,14 @@
 #include "route.h"
 #include "settings.h"
 #include "version.h"
+#include "language.h"
 
 #define VERSION WAVEX_VERSION
 
 #define QGRP 11		// Quick settings (remko janse, PR #153; a key action, SK2 held on a new radio): the channel's own rows first
 #define QGRP2 12	// its "More settings": GPS, cable, power ... (the same for every mode)
 enum { QV_TG = 200, QV_TS, QV_CC, QV_RPT, QV_MORE };	// rows that are not Settings rows (the channel's talk group, for now ...)
+enum { SV_LANGUAGE = 120 };
 static struct {
 	int group, group_top, selected, top;
 	int previous_group, previous_row, previous_top;
@@ -53,7 +55,7 @@ static const int8_t grp_rows[][18] = {
 	{ SET_CTCSSM, SET_DCSM, SET_ROGER, SET_ROGLVL, SET_MIC, SET_FMRXG, SET_MDC, SET_DTMFLEAD, SET_DECODE, -1 },	// 1.7: Decoders here (DTMF, MDC-1200, Morse: FM)
 #endif
 	{ SET_CC, SET_TS, SET_TG, SET_TRUNK, SET_ROAM, SET_ROAMLVL, SET_ROAMT, SET_PERMIT, SET_MICD, SET_DLEVEL, SET_DRXG, SET_CALLCH, SET_SHAREPOS, SET_TALIAS, SET_DREPLY, SET_TXTFMT, -1 },
-	{ SET_THEME, SET_BRIGHT, SET_LIGHT, SET_DIM, SET_LED, SET_HOURS, SET_TZ, SET_BOOTSND, SET_ENDBEEP, SET_BEEPLVL, SET_PAGERMODE, SET_PAGEALERT, SET_ZCARD, -1 },
+	{ SET_THEME, SET_BRIGHT, SET_LIGHT, SET_DIM, SET_LED, SET_HOURS, SET_TZ, SET_BOOTSND, SET_ENDBEEP, SET_BEEPLVL, SET_PAGERMODE, SET_PAGEALERT, SET_ZCARD, SV_LANGUAGE, -1 },
 	{ SET_AUTOLOCK, SET_PIN, SET_APO, SET_SLEEP, SET_SAVER, SET_WDOG, SET_LATCH, SET_BTRIM, -1 },
 	{ SET_SCANRES, SET_SCANALL, SET_PRIOW, SET_SCANBOOT, SET_WXALERT, SET_TRACK, SET_SATALARM, SET_WIDERX, SET_TRIM, SET_GPS, SET_TEXTBG, SET_PORT, SET_KISSF, -1 },
 	{ SET_SK1K, SET_SK2, SET_SK1L, SET_SK2L, SET_P1L, SET_P2L, -1 },
@@ -120,6 +122,17 @@ static const char *set_text(int i, const char **val, int *icon, color_t *col)
 	*val = "";
 	if (settings_view.group < 0) { *icon = grp_icon[i]; *col = grp_color[i]; return grp_name[i]; }
 	if (set_id(i) >= QV_TG) return qv_text(set_id(i), val, icon, col);
+	if (set_id(i) == SV_LANGUAGE) {
+    	static const char *const names[UI_LANG_COUNT] = {
+        	[UI_LANG_EN] = "English",
+        	[UI_LANG_HU] = "Magyar"
+    	};
+    	*icon = IC_SETTINGS;
+    	*col = C_BLUE;
+    	*val = names[ui_language_get()];
+    	return ui_tr(TXT_SETTINGS_LANGUAGE);
+	}
+
 	const setting_t *st = ui_setting(set_id(i));
 	*icon = st->icon; *col = st->color;
 	if (set_id(i) == SET_TZ && st->v == TZ_CUSTOM) { put_utc_off(tzs, tz_custom()); *val = tz_custom() ? tzs + 3 : tzs; }	// 1.3: the offset itself ("+5:45")
@@ -240,6 +253,7 @@ static void set_hint(void)	// the keys, under the rows (1.5: the Time zone row's
 		settings_view.group == QGRP && id == QV_TG ? "P1 P2: list   0-9: type one   #: reset" :	// (PR #153: Quick settings)
 		settings_view.group == QGRP && id == QV_MORE ? "OK: GPS, cable, power, light ..." :
 		settings_view.group == QGRP ? "OK P2: next   P1: back one   #: reset" :
+		id == SV_LANGUAGE ? ui_tr(TXT_SETTINGS_LANGUAGE_HINT) :
 		id == SET_TZ ? "OK P2: next   P1: back   #: UTC offset" :
 		id == SET_APRSF ? "OK P2: next   P1: back   #: type one" :
 		id == SET_TRIM ? "P2: +0.1 ppm   P1: -0.1 ppm   #: 0" :
@@ -288,6 +302,15 @@ void settings_key(int k)
 		settings_view.group_top = settings_view.top; settings_view.group = settings_view.selected; settings_view.selected = settings_view.top = 0; settings_draw(); return;
 	} else if (k == K_P2 || k == K_P1 || k == K_OK || k == K_HASH) {
 		int id = set_id(settings_view.selected);
+		if (id == SV_LANGUAGE) {
+    		unsigned next = k == K_HASH ? UI_LANG_EN :
+        		(ui_language_get() +
+        		(k == K_P1 ? UI_LANG_COUNT - 1 : 1))
+        		% UI_LANG_COUNT;
+    		ui_language_set((ui_language_t)next);
+    		settings_draw();
+    		return;
+		}
 		if (id >= QV_TG) { qv_key(id, k); return; }	// (PR #153)
 		setting_t *s = ui_setting(id);
 		if (id == SET_CTCSSM || id == SET_DCSM) {	// 1.2.1: its own page (Receive, Transmit); # here turns both off
