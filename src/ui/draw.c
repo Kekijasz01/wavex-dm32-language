@@ -6,6 +6,29 @@
 #include "icons.h"
 #include "mini.h"
 
+// Return a byte limit that never splits a UTF-8 character.
+static int utf8_boundary(const char *s, int n)
+{
+    while (n > 0 && ((uint8_t)s[n] & 0xC0) == 0x80)
+        n--;
+    return n;
+}
+
+int utf8_prefix_len(const char *s, int max_bytes)
+{
+    int n = 0;
+    while (n < max_bytes && s[n]) n++;
+    return utf8_boundary(s, n);
+}
+
+// Remove one complete UTF-8 character from the end of a string.
+static int utf8_pop(char *s, int n)
+{
+    n = utf8_boundary(s, n - 1);
+    s[n] = 0;
+    return n;
+}
+
 void line_c(const font_t *f, int py, int ph, int ty, const char *t, color_t fg)
 {
 	gfx_text_box(f, 0, py, SAFE_W, ph, (SAFE_W - gfx_text_w(f, t)) / 2, ty - py, t, fg, C_BG);
@@ -15,10 +38,11 @@ int text_fit(const font_t *f, int x, int y, const char *s, color_t fg, color_t b
 {
 	char t[64];
 	if (f == &f_med && x + gfx_text_w(f, s) > right) { f = &f_small; y += 3; }
-	int n = (int)strlen(s); if (n > 60) n = 60;
+	int n = utf8_prefix_len(s, 60);
 	memcpy(t, s, (size_t)n); t[n] = 0;
 	if (x + gfx_text_w(f, t) > right) {
-		while (n > 0 && x + gfx_text_w(f, t) + gfx_text_w(f, "..") > right) t[--n] = 0;
+		while (n > 0 && x + gfx_text_w(f, t) + gfx_text_w(f, "..") > right)
+    		n = utf8_pop(t, n);
 		while (n > 0 && t[n - 1] == ' ') t[--n] = 0;
 		t[n] = '.'; t[n + 1] = '.'; t[n + 2] = 0;
 	}
@@ -67,11 +91,18 @@ void settings_icon_line(color_t *row, int line, int icon, color_t col, color_t b
 // 1.6: s cut to w pixels with ".." when it is wider (s has room for two more)
 void fit_dots(const font_t *f, char *s, int w)
 {
-	if (gfx_text_w(f, s) <= w) return;
-	int n = (int)strlen(s);
-	while (n > 0 && gfx_text_w(f, s) + gfx_text_w(f, "..") > w) s[--n] = 0;
-	s[n] = '.'; s[n + 1] = '.'; s[n + 2] = 0;
+    if (gfx_text_w(f, s) <= w) return;
+
+    int n = (int)strlen(s);
+
+    while (n > 0 && gfx_text_w(f, s) + gfx_text_w(f, "..") > w)
+        n = utf8_pop(s, n);
+
+    s[n] = '.';
+    s[n + 1] = '.';
+    s[n + 2] = 0;
 }
+
 // 1.6: a text on two lines of at most w pixels, broken between words; ".." ends the second when there is more
 void wrap2(const font_t *f, const char *s, int w, char *l1, char *l2)
 {
@@ -109,10 +140,11 @@ color_t ink_on(color_t c)
 void fit_item(gfx_item_t *it, char *buf, const font_t *f, int x, int y, const char *s, color_t fg, int right)
 {
 	if (f == &f_med && x + gfx_text_w(f, s) > right) { f = &f_small; y += 3; }
-	int n = (int)strlen(s); if (n > 60) n = 60;
+	int n = utf8_prefix_len(s, 60);
 	memcpy(buf, s, (size_t)n); buf[n] = 0;
 	if (x + gfx_text_w(f, buf) > right) {
-		while (n > 0 && x + gfx_text_w(f, buf) + gfx_text_w(f, "..") > right) buf[--n] = 0;
+		while (n > 0 && x + gfx_text_w(f, buf) + gfx_text_w(f, "..") > right)
+    		n = utf8_pop(buf, n);
 		while (n > 0 && buf[n - 1] == ' ') buf[--n] = 0;
 		buf[n] = '.'; buf[n + 1] = '.'; buf[n + 2] = 0;
 	}

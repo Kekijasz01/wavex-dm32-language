@@ -2,6 +2,7 @@
 #pragma once
 #include "gfx.h"
 
+int utf8_prefix_len(const char *s, int max_bytes);
 void fit_dots(const font_t *f, char *s, int w);
 void wrap2(const font_t *f, const char *s, int w, char *l1, char *l2);
 int text_fit(const font_t *f, int x, int y, const char *s, color_t fg, color_t bg, int right);
