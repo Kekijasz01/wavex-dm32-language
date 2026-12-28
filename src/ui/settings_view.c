@@ -154,7 +154,7 @@ static const char *set_text(int i, const char **val, int *icon, color_t *col)
 	else if (st->n) *val = st->values[st->v];
 	else if (set_id(i) == SET_CTCSSM) *val = ui_setting(SET_RTONE)->v || ui_setting(SET_TONE)->v ? "On" : "Off";
 	else if (set_id(i) == SET_DCSM) *val = ui_setting(SET_RDCS)->v || ui_setting(SET_DCS)->v ? "On" : "Off";
-	return st->name;
+	return ui_tr(st->name_id);
 }
 // 1.5 (Discord: "the same font size for all lists"): the rows on screen all in one size, the big one when every name
 // fits beside its value, else the small one for all of them (it was chosen row by row, so a long name such as "Display
