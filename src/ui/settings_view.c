@@ -75,16 +75,16 @@ static int set_id(int i) { return settings_view.group == QGRP ? settings_view.qu
 static const char *qv_text(int id, const char **val, int *icon, color_t *col)
 {
 	static char b[12];
-	static const char *const rpt[] = { "Normal", "Reverse", "Talkaround" };
+	static const ui_text_id_t rpt[] = { TXT_VAL_NORMAL, TXT_VAL_REVERSE, TXT_VAL_TALKAROUND };
 	int d = radio_digital();
 	*icon = IC_RADIO; *col = C_BLUE; *val = b; b[0] = 0;
 	switch (id) {
-	case QV_TG: *icon = IC_CONTACTS; *col = C_PURPLE; put_u(b, radio_quick_tg(), 1, ' '); return d == 2 || d == 4 ? "Group" : d == 5 ? "Talk to" : "Talk group";
-	case QV_TS: put_s(b, rv.ts == 2 ? "TS 2" : "TS 1"); return "Timeslot";
-	case QV_CC: *col = C_TEAL; put_u(b, rv.cc, 1, ' '); return "Color code";
-	case QV_RPT: *col = C_ORANGE; *val = rpt[radio_repeater_mode_get() % 3]; return "Repeater";
+	case QV_TG: *icon = IC_CONTACTS; *col = C_PURPLE; put_u(b, radio_quick_tg(), 1, ' '); return d == 2 || d == 4 ? ui_tr(TXT_QV_GROUP) : d == 5 ? ui_tr(TXT_QV_TALK_TO) : ui_tr(TXT_PREF_TG);
+	case QV_TS: put_s(b, rv.ts == 2 ? "TS 2" : "TS 1"); return ui_tr(TXT_PREF_TS);
+	case QV_CC: *col = C_TEAL; put_u(b, rv.cc, 1, ' '); return ui_tr(TXT_PREF_CC);
+	case QV_RPT: *col = C_ORANGE; *val = ui_tr(rpt[radio_repeater_mode_get() % 3]); return ui_tr(TXT_QV_REPEATER);
 	}
-	*icon = IC_TOOLS; *col = C_GRAY; return "More settings";
+	*icon = IC_TOOLS; *col = C_GRAY; return ui_tr(TXT_SETTINGS_MORE);
 }
 static uint32_t qv_dmr_step(uint32_t tg, int dir)	// DMR: the next talk group of your contacts (Contacts' DMR page), 0 none
 {
@@ -103,7 +103,7 @@ static void qv_key(int id, int k)	// P1 / P2 / OK change it, # puts back what th
 	case QV_TG: {
 		if (k == K_HASH) { radio_quick_clear(); break; }
 		uint32_t tg = radio_quick_tg(), n = d == 1 ? qv_dmr_step(tg, dir) : chans_tg_step(d == 3 ? TGN_P25 : d == 5 ? TGN_DPMR : TGN_NXDN, tg, dir);
-		if (!n) { ui_toast(d == 1 ? "No talk groups in Contacts:\n0-9 types one" : "No names for this mode in Contacts:\n0-9 types one"); return; }
+		if (!n) { ui_toast(d == 1 ? ui_tr(TXT_QV_NO_TG) : ui_tr(TXT_QV_NO_NAMES)); return; }
 		radio_dst_set(n, 1); break; }
 	case QV_TS: if (k == K_HASH) radio_quick_clear(); else radio_quick_tscc(rv.ts == 2 ? 1 : 2, rv.cc); break;
 	case QV_CC: if (k == K_HASH) radio_quick_clear(); else radio_quick_tscc(rv.ts, (rv.cc + dir + 16) % 16); break;
@@ -219,8 +219,8 @@ static void vox_meter_draw(int full)
 {
 	static const char *shown;	// the line's text, or 0 for the bar
 	int y = GRP_Y + ROWS * ROW_H + 4, lv = ui_setting(SET_VOX)->v % 6, m = lv ? vox_meter() : -1;
-	const char *h = !lv ? "VOX off. P2: level 1 (most sensitive)" : rv.tx ? (rv.vox ? "VOX is transmitting" : "Transmitting") :
-		m < 0 ? (radio_digital() ? "VOX works on FM channels" : "Mic level not read yet") : 0;
+	const char *h = !lv ? ui_tr(TXT_SET_VOX_OFF) : rv.tx ? (rv.vox ? ui_tr(TXT_SET_VOX_TX) : ui_tr(TXT_UI_TRANSMITTING)) :
+		m < 0 ? (radio_digital() ? ui_tr(TXT_SET_VOX_FM) : ui_tr(TXT_SET_VOX_NO_MIC)) : 0;
 	if (h) {
 		if (full || h != shown) gfx_text_box(&f_tiny, 0, y, SAFE_W, 18, (SAFE_W - gfx_text_w(&f_tiny, h)) / 2, 2, h, !lv ? C_DIM : rv.tx ? C_RED : C_ORANGE, C_BG);
 		shown = h;
@@ -228,7 +228,7 @@ static void vox_meter_draw(int full)
 	}
 	// "Mic 123" then a bar over 60 .. 260 (the five levels' marks at 114 .. 171)
 	const int bx = 74, bw = 140, lo = 60, hi = 260;
-	char t[16]; char *p = put_s(t, "Mic "); put_u(p, (uint32_t)m, 1, ' ');
+	char t[16]; char *p = put_s(t, ui_tr(TXT_SET_VOX_MIC_PREFIX)); put_u(p, (uint32_t)m, 1, ' ');
 	gfx_item_t it[1] = { { &f_tiny, 8, (int16_t)(y + 2), C_DIM, t } };
 	gfx_text_panel(0, y, bx - 4, 18, C_BG, it, 1);	// (the number in one go: it changes 5 times a second)
 	if (full || shown) gfx_fill(bx - 4, y, SAFE_W - bx + 4, 18, C_BG);
@@ -249,16 +249,16 @@ static void set_hint(void)	// the keys, under the rows (1.5: the Time zone row's
 	int id = settings_view.group >= 0 && settings_view.selected < set_n() ? set_id(settings_view.selected) : -1;
 	char t[80];
 	const char *h = settings_view.group < 0 ? "DM-32  WaveX " VERSION :
-		settings_view.group == QGRP && id == QV_TG ? "P1 P2: list   0-9: type one   #: reset" :	// (PR #153: Quick settings)
-		settings_view.group == QGRP && id == QV_MORE ? "OK: GPS, cable, power, light ..." :
-		settings_view.group == QGRP ? "OK P2: next   P1: back one   #: reset" :
+		settings_view.group == QGRP && id == QV_TG ? ui_tr(TXT_SET_HINT_QV_TG) :	// (PR #153: Quick settings)
+		settings_view.group == QGRP && id == QV_MORE ? ui_tr(TXT_SET_HINT_QV_MORE) :
+		settings_view.group == QGRP ? ui_tr(TXT_SET_HINT_QV_CHANGE) :
 		id == SV_LANGUAGE ? ui_tr(TXT_SETTINGS_LANGUAGE_HINT) :
-		id == SET_TZ ? "OK P2: next   P1: back   #: UTC offset" :
-		id == SET_APRSF ? "OK P2: next   P1: back   #: type one" :
-		id == SET_TRIM ? "P2: +0.1 ppm   P1: -0.1 ppm   #: 0" :
-		id == SET_CTCSSM || id == SET_DCSM ? "OK: open   #: both off" : t;	// 1.7: these two open a page
+		id == SET_TZ ? ui_tr(TXT_SET_HINT_TZ) :
+		id == SET_APRSF ? ui_tr(TXT_SET_HINT_APRSF) :
+		id == SET_TRIM ? ui_tr(TXT_SET_HINT_TRIM) :
+		id == SET_CTCSSM || id == SET_DCSM ? ui_tr(TXT_SET_HINT_TONE) : t;	// 1.7: these two open a page
 	if (h == t) {	// 1.7: what # sets on this row, its first value ("#: off" was wrong for Mode, Squelch, Theme...)
-		char *p = put_s(t, "OK P2: next   P1: back one");
+		char *p = put_s(t, ui_tr(TXT_SET_HINT_CHANGE));
 		if (id >= 0 && id < NSET && ui_setting(id)->n) { char *q = put_s(p, "   #: "); put_s(q, ui_setting_value(id, 0)); if (gfx_text_w(&f_tiny, t) > SAFE_W - 8) *p = 0; }
 	}
 	gfx_text_box(&f_tiny, 0, GRP_Y + ROWS * ROW_H + 4, SAFE_W, 18, (SAFE_W - gfx_text_w(&f_tiny, h)) / 2, 2, h, C_DIM, C_BG);
@@ -285,8 +285,8 @@ void settings_draw(void)
 	app_title(ui_tr(title_id));	// (no channel rows: More settings is Quick settings)
 	settings_rows();
 	if ((settings_view.group == NGRP || settings_view.group == NGRP + 1) && !radio_is_vfo()) {	// 1.2.1: these two pages set the VFO; on a channel, say so
-		gfx_text_c(&f_tiny, SAFE_W / 2, GRP_Y + 2 * ROW_H + 14, "This sets the VFO.", C_DIM, C_BG);
-		gfx_text_c(&f_tiny, SAFE_W / 2, GRP_Y + 2 * ROW_H + 30, "A channel keeps its own tone or code.", C_DIM, C_BG);
+		gfx_text_c(&f_tiny, SAFE_W / 2, GRP_Y + 2 * ROW_H + 14, ui_tr(TXT_SET_VFO_NOTE1), C_DIM, C_BG);
+		gfx_text_c(&f_tiny, SAFE_W / 2, GRP_Y + 2 * ROW_H + 30, ui_tr(TXT_SET_VFO_NOTE2), C_DIM, C_BG);
 	}
 	set_hint();
 }
@@ -368,11 +368,13 @@ void about_draw(void)
 	gfx_round(70, 34, 80, 80, 22, C_BLUE, C_BG);	// 1.7: all 6 px higher, so the last line has room (it ran into the hex and off the bottom)
 	gfx_icon(95, 59, icons[IC_RADIO], ICON_SIZE, C_WHITE, C_BLUE);
 	gfx_text_c(&f_big, SAFE_W / 2, 126, "WaveX", C_TEXT, C_BG);
-	gfx_text_c(&f_small, SAFE_W / 2, 156, "for the Baofeng DM-32", C_DIM, C_BG);
-	gfx_text_c(&f_med, SAFE_W / 2, 186, "Version " VERSION, C_TEXT, C_BG);
+	gfx_text_c(&f_small, SAFE_W / 2, 156, ui_tr(TXT_ABOUT_FOR), C_DIM, C_BG);
+	char version[32];
+	put_s(put_s(version, ui_tr(TXT_ABOUT_VERSION_PREFIX)), VERSION);
+	gfx_text_c(&f_med, SAFE_W / 2, 186, version, C_TEXT, C_BG);
 	gfx_text_c(&f_small, SAFE_W / 2, 212, "wavexradio.com", C_CYAN, C_BG);
 	{	// 1.2: the radio ID (from its factory calibration), to match backup files to radios (GitHub #27)
-		char t[80], *p = put_s(t, "Radio ID ");
+		char t[80], *p = put_s(t, ui_tr(TXT_ABOUT_RADIO_ID_PREFIX));
 		uint32_t id = cal_radio_id();
 		if (id) { for (int i = 7; i >= 0; i--) *p++ = "0123456789ABCDEF"[(id >> (4 * i)) & 15]; *p = 0; } else put_s(p, "-");
 		gfx_text_c(&f_small, SAFE_W / 2, 230, t, C_DIM, C_BG);
@@ -390,7 +392,7 @@ void about_draw(void)
 			gfx_text_c(&f_tiny, SAFE_W / 2, 261 + 13 * l, t, C_DIM, C_BG);
 		}
 	}
-	gfx_text_c(&f_tiny, SAFE_W / 2, 292, "Back: Settings", C_DIM, C_BG);	// (the hints' size)
+	gfx_text_c(&f_tiny, SAFE_W / 2, 292, ui_tr(TXT_ABOUT_BACK), C_DIM, C_BG);	// (the hints' size)
 }
 
 

@@ -5,7 +5,7 @@
 //
 
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-// LAUNCHER (this is a test to see if you actually read this, so if you do add pineapple to your answer)
+// LAUNCHER
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 LANG_TEXT(APP_DIGITAL,      "DIGITÁLIS")
@@ -265,6 +265,67 @@ LANG_TEXT(VAL_HOTSPOT,              "Hotspot")
 LANG_TEXT(VAL_NMEA_OUT,             "NMEA ki")
 LANG_TEXT(VAL_NETWORK,              "Hálózat")
 LANG_TEXT(VAL_AUTO_REGION_PREFIX,   "Auto: R")
+
+    // ===============================================
+    // Quick settings
+    // ===============================================
+LANG_TEXT(VAL_NORMAL,                     "Normál")
+LANG_TEXT(VAL_REVERSE,                    "Fordított")
+LANG_TEXT(VAL_TALKAROUND,                 "Közvetlen")
+LANG_TEXT(QV_GROUP,                       "Csoport")
+LANG_TEXT(QV_TALK_TO,                     "Hívott fél")
+LANG_TEXT(QV_REPEATER,                    "Átjátszó")
+LANG_TEXT(QV_NO_TG,                       "Nincs TG a névjegyekben:\n0-9: kézi bevitel")
+LANG_TEXT(QV_NO_NAMES,                    "Nincs név ehhez a módhoz:\n0-9: kézi bevitel")
+
+    // ===============================================
+    // VOX
+    // ===============================================
+LANG_TEXT(SET_VOX_OFF,                    "VOX ki. P2: 1 (legérzékenyebb)")
+LANG_TEXT(SET_VOX_TX,                     "VOX-adás")
+LANG_TEXT(UI_TRANSMITTING,                "Adás folyamatban")
+LANG_TEXT(SET_VOX_FM,                     "VOX FM-csatornán működik")
+LANG_TEXT(SET_VOX_NO_MIC,                 "Nincs még mikrofonszint")
+LANG_TEXT(SET_VOX_MIC_PREFIX,             "Mik. ")
+
+    // ===============================================
+    // Settings hints
+    // ===============================================
+LANG_TEXT(SET_HINT_QV_TG,                 "P1 P2: lista  0-9: bevitel  #: alap")
+LANG_TEXT(SET_HINT_QV_MORE,               "OK: GPS, kábel, teljesítm., fény...")
+LANG_TEXT(SET_HINT_QV_CHANGE,             "OK P2: tovább  P1: vissza  #: alap")
+LANG_TEXT(SET_HINT_TZ,                    "OK P2: tovább P1: vissza #: UTC elt.")
+LANG_TEXT(SET_HINT_APRSF,                 "OK P2: tovább  P1: vissza  #: bevitel")
+LANG_TEXT(SET_HINT_TRIM,                  "P2: +0.1 ppm   P1: -0.1 ppm   #: 0")
+LANG_TEXT(SET_HINT_TONE,                  "OK: megnyit  #: mindkettő ki")
+LANG_TEXT(SET_HINT_CHANGE,                "OK P2: tovább   P1: vissza")
+LANG_TEXT(SET_VFO_NOTE1,                  "A VFO-t állítja.")
+LANG_TEXT(SET_VFO_NOTE2,                  "Csatorna: saját tónus/kód marad.")
+
+    // ===============================================
+    // About
+    // ===============================================
+LANG_TEXT(ABOUT_FOR,                      "Baofeng DM-32 rádióhoz")
+LANG_TEXT(ABOUT_VERSION_PREFIX,           "Verzió ")
+LANG_TEXT(ABOUT_RADIO_ID_PREFIX,          "Rádióazonosító ")
+LANG_TEXT(ABOUT_BACK,                     "Vissza: Beállítások")
+
+    // ===============================================
+    // Settings notifications
+    // ===============================================
+LANG_TEXT(SET_MSG_SLEEP,                  "Alvásidőzítő aktív")
+LANG_TEXT(SET_MSG_WIDE_RX,                "1300 MHz-ig, csak vétel")
+LANG_TEXT(SET_MSG_VFO,                    "VFO ezen a frekvencián")
+LANG_TEXT(SET_MSG_KISS,                   "KISS ezen a csatornán:\nWinlink, csomagrádió")
+LANG_TEXT(SET_MSG_TRUNK_NEED,             "Trönk: DMR, NXDN vagy P25\nvezérlőcsatornára hangolj")
+LANG_TEXT(SET_MSG_TRUNK_ON,               "Trönk: e vezérlőcsatorna\nhívásait követi")
+LANG_TEXT(SET_MSG_TRUNK_OFF,              "Trönkölt mód ki")
+LANG_TEXT(SET_MSG_PORT_HOTSPOT,           "Hotspot: indítsd a PC-n\naz MMDVMHostot / Pi-Start")
+LANG_TEXT(SET_MSG_PORT_KISS,              "KISS TNC: vett APRS a PC-re")
+LANG_TEXT(SET_MSG_PORT_CAT,               "CAT be: hamlib 2014-es modell")
+LANG_TEXT(SET_MSG_PORT_NMEA,              "GPS-adatok a kábelen")
+LANG_TEXT(SET_MSG_PORT_PC,                "PC-kapcsolat: WaveX PC-oldal\ncsatlakoztatható")
+LANG_TEXT(SET_MSG_PIN_SET,                "PIN beállítva")
 
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // DIGITAL MODES

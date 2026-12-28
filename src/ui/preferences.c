@@ -352,11 +352,11 @@ ui_preference_effect_t ui_preferences_apply(int i, int restoring)	// a row's val
 	case SET_TRACK: { static const uint16_t ev[] = { 0, 10, 30, 60, 300 }; track_set(ev[v % 5]); break; }
 	case SET_TALIAS: dmr_set_alias(v ? saved.call : ""); break;
 	case SET_SHAREPOS: radio_set_c4fm_gps(v); break;	// EA7JRS: our position in C4FM too, and (PR #113) in M17's LSF
-	case SET_SLEEP: sleep11_set(v); if (v && !restoring) ui_toast("Sleep timer on"); break;
+	case SET_SLEEP: sleep11_set(v); if (v && !restoring) ui_toast(ui_tr(TXT_SET_MSG_SLEEP)); break;
 	case SET_WDOG: if (!restoring) { if (v) wd_start(); else wd_stop(); } break;
 	case SET_BRIGHT: case SET_DIM: { static const uint8_t lv[] = { 100, 75, 50, 25 }; backlight_set(lv[settings[SET_BRIGHT].v % 4], 6, settings[SET_DIM].v == 2); backlight(1); break; }
 	case SET_TRIM: rf_trim_tenths(trim_tenths()); break;	// 1.5 (#67): in 0.1 ppm
-	case SET_WIDERX: rf_wide_rx(v); if (!restoring && v) ui_toast("Up to 1300 MHz, receive only"); break;
+	case SET_WIDERX: rf_wide_rx(v); if (!restoring && v) ui_toast(ui_tr(TXT_SET_MSG_WIDE_RX)); break;
 	case SET_TONE: if (v || !settings[SET_DCS].v) radio_set_tone(ctcss[v]); break;
 	case SET_DCS:
 		if (v) radio_set_tone((uint16_t)(0x8000 | (v > 104 ? 0x4000 : 0) | dcs_codes[(v - 1) % 104]));
@@ -375,14 +375,14 @@ ui_preference_effect_t ui_preferences_apply(int i, int restoring)	// a row's val
 		if (!restoring && i == SET_MODE && !radio_is_vfo() && rf.hz) {
 			vfo_clean();
 			radio_vfo(rf.hz);
-			ui_toast("VFO on this frequency");
+			ui_toast(ui_tr(TXT_SET_MSG_VFO));
 		}
 		break;
 	case SET_POWER: radio_set_power(v); break;
 	case SET_TOT: radio_set_tot(tot_s[v]); break;
 	case SET_BEEPLVL: beep_level(v); if (!restoring) xbits_set(45, 1, 2, (uint32_t)v); break;
 	case SET_ZCARD: zone_card = v == 0; if (!restoring) xbits_set(45, 6, 1, (uint32_t)v); break;
-	case SET_KISSF: radio_set_kiss_here(v == 1); if (!restoring) { xbits_set(45, 5, 1, (uint32_t)v); if (v == 1) ui_toast("KISS on this channel: Winlink, packet"); } break;	// EA7JRS (PR #107)	// (x[45] bit 0: DCS read upside down)
+	case SET_KISSF: radio_set_kiss_here(v == 1); if (!restoring) { xbits_set(45, 5, 1, (uint32_t)v); if (v == 1) ui_toast(ui_tr(TXT_SET_MSG_KISS)); } break;	// EA7JRS (PR #107)	// (x[45] bit 0: DCS read upside down)
 	case SET_ROGER: radio_set_roger(v); break;
 	case SET_HIPOW: cal_set_high_full(v == 0); break;	// 1.5 (PR #86, EA7JRS): 0 Full (as stock), 1 5 W
 	case SET_FMRXG: rf_fm_rx_db(fmrx_db[v % 5]); break;	// 1.5 (#76)
@@ -402,11 +402,11 @@ ui_preference_effect_t ui_preferences_apply(int i, int restoring)	// a row's val
 		{
 			uint32_t tg = rv.mode == 2 ? radio_p25_tg() : (rv.mode == 3 || rv.mode == 4) ? (saved.nxdn_tg ? saved.nxdn_tg : 1) : rv.tg;
 			radio_trunk_filter(v == 2 ? (uint16_t)tg : 0);
-			if (!radio_trunk(v > 0)) { settings[i].v = 0; ui_toast("Trunking: tune a DMR, NXDN or P25 control channel"); }
-			else ui_toast(v ? "Trunking: following calls from this control channel" : "Trunking off");
+			if (!radio_trunk(v > 0)) { settings[i].v = 0; ui_toast(ui_tr(TXT_SET_MSG_TRUNK_NEED)); }
+			else ui_toast(v ? ui_tr(TXT_SET_MSG_TRUNK_ON) : ui_tr(TXT_SET_MSG_TRUNK_OFF));
 		}
 		break;
-	case SET_PORT: port_set_mode(v); if (!restoring) ui_toast(v == PORT_HOTSPOT ? "Hotspot: start MMDVMHost / Pi-Star on the cable" : v == PORT_KISS ? "KISS TNC: APRS heard goes to the PC" : v == PORT_CAT ? "CAT on: hamlib model 2014" : v == PORT_NMEA ? "GPS sentences out of the cable" : "PC link: the WaveX PC page can connect"); break;
+	case SET_PORT: port_set_mode(v); if (!restoring) ui_toast(v == PORT_HOTSPOT ? ui_tr(TXT_SET_MSG_PORT_HOTSPOT) : v == PORT_KISS ? ui_tr(TXT_SET_MSG_PORT_KISS) : v == PORT_CAT ? ui_tr(TXT_SET_MSG_PORT_CAT) : v == PORT_NMEA ? ui_tr(TXT_SET_MSG_PORT_NMEA) : ui_tr(TXT_SET_MSG_PORT_PC)); break;
 	case SET_VOX: case SET_DECODE: case SET_MDC: case SET_PERMIT: analog_apply(); break;
 	case SET_THEME: gfx_theme(v == 8 ? (rv.hour >= 7 && rv.hour < 19 ? 3 : 0) : v == 9 ? 8 : v == 17 ? 15 : v >= 10 ? aprs_theme(v) : v); if (!restoring) effect = UI_PREF_RETHEME; break;	// Auto: Light by day, WaveX at night	// the whole screen in the new colours
 	case SET_DLEVEL: voice_agc(v); break;

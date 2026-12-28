@@ -266,6 +266,67 @@ LANG_TEXT(VAL_NMEA_OUT,             "NMEA out")
 LANG_TEXT(VAL_NETWORK,              "Network")
 LANG_TEXT(VAL_AUTO_REGION_PREFIX,   "Auto: R")
 
+    // ===============================================
+    // Quick settings
+    // ===============================================
+LANG_TEXT(VAL_NORMAL,                     "Normal")
+LANG_TEXT(VAL_REVERSE,                    "Reverse")
+LANG_TEXT(VAL_TALKAROUND,                 "Talkaround")
+LANG_TEXT(QV_GROUP,                       "Group")
+LANG_TEXT(QV_TALK_TO,                     "Talk to")
+LANG_TEXT(QV_REPEATER,                    "Repeater")
+LANG_TEXT(QV_NO_TG,                       "No talk groups in Contacts:\n0-9 types one")
+LANG_TEXT(QV_NO_NAMES,                    "No names for this mode in Contacts:\n0-9 types one")
+
+    // ===============================================
+    // VOX
+    // ===============================================
+LANG_TEXT(SET_VOX_OFF,                    "VOX off. P2: level 1 (most sensitive)")
+LANG_TEXT(SET_VOX_TX,                     "VOX is transmitting")
+LANG_TEXT(UI_TRANSMITTING,                "Transmitting")
+LANG_TEXT(SET_VOX_FM,                     "VOX works on FM channels")
+LANG_TEXT(SET_VOX_NO_MIC,                 "Mic level not read yet")
+LANG_TEXT(SET_VOX_MIC_PREFIX,             "Mic ")
+
+    // ===============================================
+    // Settings hints
+    // ===============================================
+LANG_TEXT(SET_HINT_QV_TG,                 "P1 P2: list   0-9: type one   #: reset")
+LANG_TEXT(SET_HINT_QV_MORE,               "OK: GPS, cable, power, light ...")
+LANG_TEXT(SET_HINT_QV_CHANGE,             "OK P2: next   P1: back one   #: reset")
+LANG_TEXT(SET_HINT_TZ,                    "OK P2: next   P1: back   #: UTC offset")
+LANG_TEXT(SET_HINT_APRSF,                 "OK P2: next   P1: back   #: type one")
+LANG_TEXT(SET_HINT_TRIM,                  "P2: +0.1 ppm   P1: -0.1 ppm   #: 0")
+LANG_TEXT(SET_HINT_TONE,                  "OK: open   #: both off")
+LANG_TEXT(SET_HINT_CHANGE,                "OK P2: next   P1: back one")
+LANG_TEXT(SET_VFO_NOTE1,                  "This sets the VFO.")
+LANG_TEXT(SET_VFO_NOTE2,                  "A channel keeps its own tone or code.")
+
+    // ===============================================
+    // About
+    // ===============================================
+LANG_TEXT(ABOUT_FOR,                      "for the Baofeng DM-32")
+LANG_TEXT(ABOUT_VERSION_PREFIX,           "Version ")
+LANG_TEXT(ABOUT_RADIO_ID_PREFIX,          "Radio ID ")
+LANG_TEXT(ABOUT_BACK,                     "Back: Settings")
+
+    // ===============================================
+    // Settings notifications
+    // ===============================================
+LANG_TEXT(SET_MSG_SLEEP,                  "Sleep timer on")
+LANG_TEXT(SET_MSG_WIDE_RX,                "Up to 1300 MHz, receive only")
+LANG_TEXT(SET_MSG_VFO,                    "VFO on this frequency")
+LANG_TEXT(SET_MSG_KISS,                   "KISS on this channel: Winlink, packet")
+LANG_TEXT(SET_MSG_TRUNK_NEED,             "Trunking: tune a DMR, NXDN or P25 control channel")
+LANG_TEXT(SET_MSG_TRUNK_ON,               "Trunking: following calls from this control channel")
+LANG_TEXT(SET_MSG_TRUNK_OFF,              "Trunking off")
+LANG_TEXT(SET_MSG_PORT_HOTSPOT,           "Hotspot: start MMDVMHost / Pi-Star on the cable")
+LANG_TEXT(SET_MSG_PORT_KISS,              "KISS TNC: APRS heard goes to the PC")
+LANG_TEXT(SET_MSG_PORT_CAT,               "CAT on: hamlib model 2014")
+LANG_TEXT(SET_MSG_PORT_NMEA,              "GPS sentences out of the cable")
+LANG_TEXT(SET_MSG_PORT_PC,                "PC link: the WaveX PC page can connect")
+LANG_TEXT(SET_MSG_PIN_SET,                "PIN set")
+
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // DIGITAL MODES
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -4,7 +4,7 @@
 #include "language.h"
 
 typedef struct { const char *literal; ui_text_id_t text_id;} ui_value_t;
-typedef struct { ui_text_id_t name_id;; uint8_t icon; color_t color; uint8_t n; const ui_value_t *values;; uint8_t v; } setting_t;
+typedef struct { ui_text_id_t name_id; uint8_t icon; color_t color; uint8_t n; const ui_value_t *values; uint8_t v; } setting_t;
 
 enum { SET_MODE, SET_SQ, SET_STEP, SET_BW, SET_OFFS, SET_TONE, SET_DCS, SET_CC, SET_TS, SET_TG, SET_POWER, SET_TOT, SET_ROGER, SET_BUSY, SET_MIC,
        SET_LIGHT, SET_GPS, SET_TZ, SET_HOURS, SET_VOX, SET_DECODE, SET_MDC, SET_PERMIT, SET_PORT, SET_TRUNK, SET_ROAM, SET_TEXTBG, SET_BOOTSND, SET_THEME, SET_AUTOLOCK, SET_PIN, SET_DLEVEL, SET_APO, SET_LATCH, SET_CALLCH, SET_SCANRES, SET_SCANBOOT, SET_BTRIM, SET_AUTOOFS, SET_WIDERX, SET_SHAREPOS, SET_SK2, SET_TRIM, SET_BRIGHT, SET_DIM, SET_ENDBEEP,

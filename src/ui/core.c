@@ -809,7 +809,7 @@ void ui_key(int k)
 	if (screen == S_PIN) {
 		switch (pin_key(k)) {
 		case PIN_CANCEL: screen = S_SETTINGS; settings_draw(); break;
-		case PIN_SAVED: screen = S_SETTINGS; settings_draw(); toast("PIN set"); break;
+		case PIN_SAVED: screen = S_SETTINGS; settings_draw(); toast(ui_tr(TXT_SET_MSG_PIN_SET)); break;
 		case PIN_UNLOCKED: ui_open_home(); break;
 		case PIN_STAY: break;
 		}
