@@ -48,6 +48,20 @@ LANG_TEXT(APP_SETUP,     "SETUP")
 
 LANG_TEXT(SETTINGS_LANGUAGE, "Language")
 LANG_TEXT(SETTINGS_LANGUAGE_HINT, "OK: change   #: English")
+LANG_TEXT(SETTINGS_TITLE,       "Settings")
+LANG_TEXT(SETTINGS_CHANNEL,     "Channel")
+LANG_TEXT(SETTINGS_FM,          "FM")
+LANG_TEXT(SETTINGS_DIGITAL,     "DMR & digital")
+LANG_TEXT(SETTINGS_DISPLAY,     "Display & sound")
+LANG_TEXT(SETTINGS_POWER,       "Lock & power")
+LANG_TEXT(SETTINGS_SCAN,        "Scan & more")
+LANG_TEXT(SETTINGS_KEYS,        "Keys")
+LANG_TEXT(SETTINGS_REGION,      "Zones & region")
+LANG_TEXT(SETTINGS_ABOUT,       "About")
+LANG_TEXT(SETTINGS_CTCSS,       "CTCSS")
+LANG_TEXT(SETTINGS_DCS,         "DCS")
+LANG_TEXT(SETTINGS_QUICK,       "Quick settings")
+LANG_TEXT(SETTINGS_MORE,        "More settings")
 
 // ==================================================
 // DIGITAL MODES

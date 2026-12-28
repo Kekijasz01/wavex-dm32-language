@@ -43,8 +43,7 @@ static struct {
 #define GRP_Y 52
 
 // Settings come in groups: the first page lists them (Channel, FM, DMR ...), OK opens one
-static const char *const grp_name[] = { "Channel", "FM", "DMR & digital", "Display & sound", "Lock & power", "Scan & more", "Keys", "Zones & region", "About",
-	"CTCSS", "DCS", "Quick settings", "More settings" };	// 1.2.1: the last two are pages opened from the FM group, not groups of the first page
+static const ui_text_id_t grp_name[] = { TXT_SETTINGS_CHANNEL, TXT_SETTINGS_FM, TXT_SETTINGS_DIGITAL, TXT_SETTINGS_DISPLAY, TXT_SETTINGS_POWER, TXT_SETTINGS_SCAN, TXT_SETTINGS_KEYS, TXT_SETTINGS_REGION, TXT_SETTINGS_ABOUT, TXT_SETTINGS_CTCSS, TXT_SETTINGS_DCS, TXT_SETTINGS_QUICK, TXT_SETTINGS_MORE };// 1.2.1: the last two are pages opened from the FM group, not groups of the first page
 static const uint8_t grp_icon[] = { IC_RADIO, IC_FM, IC_P25, IC_WEATHER, IC_TOOLS, IC_GPS, IC_RADIO, IC_ZONES, IC_RADIO };
 static const color_t grp_color[] = { C_BLUE, C_PINK, C_PURPLE, C_ORANGE, C_RED, C_GREEN, C_TEAL, C_TEAL, C_GRAY };
 static const int8_t grp_rows[][18] = {
@@ -120,7 +119,7 @@ static const char *set_text(int i, const char **val, int *icon, color_t *col)
 {
 	static char tzs[12], rs[10], trs[12], cs[14];
 	*val = "";
-	if (settings_view.group < 0) { *icon = grp_icon[i]; *col = grp_color[i]; return grp_name[i]; }
+	if (settings_view.group < 0) { *icon = grp_icon[i]; *col = grp_color[i]; return ui_tr(grp_name[i]); }
 	if (set_id(i) >= QV_TG) return qv_text(set_id(i), val, icon, col);
 	if (set_id(i) == SV_LANGUAGE) {
     	static const char *const names[UI_LANG_COUNT] = {
@@ -274,7 +273,16 @@ static void settings_rows(void)
 }
 void settings_draw(void)
 {
-	app_title(settings_view.group < 0 ? "Settings" : grp_name[settings_view.group == QGRP2 && !settings_view.quick_count ? QGRP : settings_view.group]);	// (no channel rows: More settings is Quick settings)
+	ui_text_id_t title_id =
+    	settings_view.group < 0
+    	? TXT_SETTINGS_TITLE
+    	: grp_name[
+    	    settings_view.group == QGRP2 &&
+    	    !settings_view.quick_count
+    	    ? QGRP
+    	    : settings_view.group
+   		];
+	app_title(ui_tr(title_id));	// (no channel rows: More settings is Quick settings)
 	settings_rows();
 	if ((settings_view.group == NGRP || settings_view.group == NGRP + 1) && !radio_is_vfo()) {	// 1.2.1: these two pages set the VFO; on a channel, say so
 		gfx_text_c(&f_tiny, SAFE_W / 2, GRP_Y + 2 * ROW_H + 14, "This sets the VFO.", C_DIM, C_BG);

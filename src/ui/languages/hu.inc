@@ -48,6 +48,20 @@ LANG_TEXT(APP_SETUP,     "BEÁLLÍTÁSOK")
 
 LANG_TEXT(SETTINGS_LANGUAGE, "Nyelv")
 LANG_TEXT(SETTINGS_LANGUAGE_HINT, "OK: váltás   #: angol")
+LANG_TEXT(SETTINGS_TITLE,       "Beállítások")
+LANG_TEXT(SETTINGS_CHANNEL,     "Csatorna")
+LANG_TEXT(SETTINGS_FM,          "FM")
+LANG_TEXT(SETTINGS_DIGITAL,     "DMR és digitális")
+LANG_TEXT(SETTINGS_DISPLAY,     "Kijelző és hang")
+LANG_TEXT(SETTINGS_POWER,       "Zár és energia")
+LANG_TEXT(SETTINGS_SCAN,        "Keresés, egyéb")
+LANG_TEXT(SETTINGS_KEYS,        "Gombok")
+LANG_TEXT(SETTINGS_REGION,      "Zónák és régió")
+LANG_TEXT(SETTINGS_ABOUT,       "Névjegy")
+LANG_TEXT(SETTINGS_CTCSS,       "CTCSS")
+LANG_TEXT(SETTINGS_DCS,         "DCS")
+LANG_TEXT(SETTINGS_QUICK,       "Gyorsbeállítások")
+LANG_TEXT(SETTINGS_MORE,        "További opciók")
 
 // ==================================================
 // DIGITAL MODES
