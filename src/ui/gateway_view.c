@@ -22,6 +22,7 @@
 #include "route.h"
 #include "settings.h"
 #include "ui.h"
+#include "language.h"
 #include "ysf.h"
 
 // Copyright (C) 2026 Manuel - EA7JRS
@@ -233,7 +234,7 @@ static void gw_draw(int full)
 }
 static void gw_send(const char *s, uint32_t n, const char *what)
 {
-	if (!radio_gw_send(s, n)) { ui_toast(radio_tx_why()); return; }
+	if (!radio_gw_send(s, n)) { ui_toast(ui_tr_radio_notice(radio_tx_why())); return; }
 	gw_burst_ms = 1;
 	ui_toast(what);
 }
@@ -249,7 +250,7 @@ static void gw_link_chan(void)		// 1.7: "This channel": link what the channel na
 {
 	const chan_t *c = radio_dch(); char t[12], s[12], nm[8], md, r1[9], r2[9];
 	if (!c) return;
-	if (c->digital == 6) { if (!radio_ysf_wx(2, chm_room(c), 0)) ui_toast(radio_tx_why()); else ui_toast("Connecting to the room..."); return; }
+	if (c->digital == 6) { if (!radio_ysf_wx(2, chm_room(c), 0)) ui_toast(ui_tr_radio_notice(radio_tx_why())); else ui_toast("Connecting to the room..."); return; }
 	if (c->digital == 8) {			// "REF030CL"
 		uint32_t v = chm_ds_refl(c);
 		if (!radio_ds_route(r1, r2)) { ui_toast("Direct: no gateway to link"); return; }

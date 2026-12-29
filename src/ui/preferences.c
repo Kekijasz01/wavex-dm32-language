@@ -21,6 +21,7 @@
 #include "settings.h"
 #include "track.h"
 #include "ui.h"
+#include "language.h"
 #include "voice.h"
 
 // APRS+ themes (Copyright (C) 2026 Manuel - EA7JRS): auto, light,
@@ -332,7 +333,7 @@ ui_preference_effect_t ui_preferences_apply(int i, int restoring)	// a row's val
 		if (v == APRS_CUSTOM) { uint32_t k = aprs_custom_khz(); if (k) radio_set_aprs_hz(k * 1000); if (!restoring) effect = UI_PREF_EDIT_APRS; }	// (none yet: the one in use stays while it is typed)
 		else {
 			radio_set_aprs_hz(aprs_hz_of[v < 11 ? v : 0]); aprsf_last = (uint8_t)v;
-			if (!restoring) { const char *n = bandplan_note(ui_region(), aprs_hz_of[v < 11 ? v : 0], BP_DATA, 0); if (n) ui_toast(n); }	// EA7JRS (PR #100): the band plan, a note
+			if (!restoring) { const char *n = bandplan_note(ui_region(), aprs_hz_of[v < 11 ? v : 0], BP_DATA, 0); if (n) ui_toast(ui_tr_radio_notice(n)); }	// EA7JRS (PR #100): the band plan, a note
 		}
 		break;
 	case SET_APATH: aprs_set_path(v); break;	// 1.2

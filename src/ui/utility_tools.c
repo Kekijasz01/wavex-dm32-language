@@ -19,6 +19,7 @@
 #include "route.h"
 #include "settings.h"
 #include "ui.h"
+#include "language.h"
 #include "net.h"
 #include "port.h"
 #include "version.h"
@@ -136,7 +137,7 @@ void dtmf_key(int k)
 	if (c) { if (df_n < 22) { df_txt[df_n++] = c; df_txt[df_n] = 0; } dtmf_draw(0); return; }
 	if (k != K_OK || !df_n) return;
 	if (rv.mode) { ui_toast("DTMF needs an FM channel"); return; }
-	if (!radio_ptt(1)) { ui_toast(radio_tx_why()); return; }
+	if (!radio_ptt(1)) { ui_toast(ui_tr_radio_notice(radio_tx_why())); return; }
 	delay_ms(dtmflead_ms[ui_setting(SET_DTMFLEAD)->v % 6]);	// EA7JRS (#66): Settings > FM > DTMF lead-in, for repeaters and EchoLink
 	for (int i = 0; i < df_n; i++) { radio_dtmf(df_txt[i]); delay_ms(100); radio_tick_dtmf_off(); delay_ms(60); }
 	delay_ms(150); radio_ptt(0);

@@ -19,6 +19,7 @@
 #include "route.h"
 #include "settings.h"
 #include "ui.h"
+#include "language.h"
 #include "aprs_app.h"
 #include "c7000.h"
 #include "geo.h"
@@ -53,7 +54,7 @@ static int morse_send(const char *s, int air)	// plays (air: keys the radio, a t
 {
 	uint32_t dot = 1200 / (uint32_t)mo_wpm;
 	if (air && radio_digital()) { ui_toast("Morse needs an FM channel"); return 0; }	// 1.8 test10 (wavex-uv32 #203)
-	if (air) { if (!radio_ptt(1)) { ui_toast(radio_tx_why()); return 0; } delay_ms(300); }
+	if (air) { if (!radio_ptt(1)) { ui_toast(ui_tr_radio_notice(radio_tx_why())); return 0; } delay_ms(300); }
 	for (; *s; s++) {
 		wd_feed();		// 1.5: a long text at 5 wpm takes longer than the watchdog's 4 s (Settings > Watchdog)
 		if (*s == ' ') { delay_ms(dot * 7); continue; }
@@ -303,7 +304,7 @@ static void cwb_draw(int full)
 			gfx_text(&f_small, 16, 204, t, C_TEXT, C_CARD);
 		}
 		else gfx_text(&f_small, 16, 204, "Set a DCS code first", C_ORANGE, C_CARD);
-		if (cwb_note[0] && arts_dcs()) gfx_text(&f_tiny, 16, 226, cwb_note, C_ORANGE, C_CARD);
+		if (cwb_note[0] && arts_dcs()) gfx_text(&f_tiny, 16, 226, ui_tr_radio_notice(cwb_note), C_ORANGE, C_CARD);
 		return;
 	}
 	if (fox && CWB_FOX) { p = put_s(t, cwb_fox[CWB_FOX]); p = put_s(p, " "); p = put_s(p, cwb_fox[CWB_FOX]); p = put_s(p, " ... "); cwb_expand(p, 24, "DE {CALL}"); }
@@ -318,7 +319,7 @@ static void cwb_draw(int full)
 	}
 	p = t;
 	if (!saved.call[0]) put_s(p, "Set your callsign first");
-	else if (!CWB_MODE) put_s(p, cwb_note[0] ? cwb_note : "Off");
+	else if (!CWB_MODE) put_s(p, cwb_note[0] ? ui_tr_radio_notice(cwb_note) : "Off");
 	else if (fox && CWB_FOX) { p = put_s(p, "Minutes "); p = put_u(p, (uint32_t)CWB_FOX - 1, 1, ' '); p = put_s(p, ", "); p = put_u(p, (uint32_t)CWB_FOX + 4, 1, ' '); p = put_s(p, ", "); p = put_u(p, (uint32_t)CWB_FOX + 9, 1, ' '); put_s(p, " ..."); }
 	else {
 		uint32_t every = (uint32_t)cwb_min[CWB_EVERY & 7] * 60000u, left = cwb_since == 0xFFFFFFFFu ? 10 : cwb_since >= every ? 0 : (every - cwb_since) / 1000u;
@@ -326,7 +327,7 @@ static void cwb_draw(int full)
 		else { p = put_s(p, "Next in "); p = put_u(p, left / 60, 1, ' '); *p++ = ':'; *put_u(p, left % 60, 2, '0') = 0; }
 	}
 	gfx_text(&f_small, 16, 208, t, CWB_MODE ? C_TEXT : C_DIM, C_CARD);
-	if (cwb_note[0] && CWB_MODE) gfx_text(&f_tiny, 16, 228, cwb_note, C_DIM, C_CARD);
+	if (cwb_note[0] && CWB_MODE) gfx_text(&f_tiny, 16, 228, ui_tr_radio_notice(cwb_note), C_DIM, C_CARD);
 }
 static void cwb_key_in(int k)
 {

@@ -17,6 +17,7 @@
 #include "route.h"
 #include "settings.h"
 #include "ui.h"
+#include "language.h"
 #include "wxtext.h"
 
 // ---- Text: DMR texts in DMR, WaveX texts (UV-32 / AR-5RM) otherwise; multi-tap typing ----
@@ -117,7 +118,7 @@ void text_key(int k)
 	if (k == K_OK && tx_clen) {
 		// keypad letters are upper case; the other radios show them as typed
 		if (radio_text_send(tx_comp)) { tx_clen = 0; tx_comp[0] = 0; text_draw(0); }
-		else ui_toast(radio_tx_why()[0] ? radio_tx_why() : "Still sending the last one");
+		else ui_toast(radio_tx_why()[0] ? ui_tr_radio_notice(radio_tx_why()) : ui_tr(TXT_RADIO_STILL_SENDING));
 		return;
 	}
 }
@@ -281,7 +282,7 @@ static void chat_key(int k)
 	if ((k == K_STAR || k == K_HASH) && tx_clen) { tx_comp[--tx_clen] = 0; compose_draw("Type a text"); return; }
 	if (k == K_OK && tx_clen) {
 		if (radio_text_send_to(tx_comp, chat_peer, chat_grp)) { tx_clen = 0; tx_comp[0] = 0; chat_scroll = 0; chat_draw(0); }
-		else ui_toast(radio_tx_why()[0] ? radio_tx_why() : "Can't send now");
+		else ui_toast(radio_tx_why()[0] ? ui_tr_radio_notice(radio_tx_why()) : ui_tr(TXT_RADIO_CANNOT_SEND));
 	}
 }
 

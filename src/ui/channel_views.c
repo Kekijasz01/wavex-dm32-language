@@ -21,6 +21,7 @@
 #include "route.h"
 #include "settings.h"
 #include "ui.h"
+#include "language.h"
 
 // ---- channels and zones ----
 static int ch_zone;
@@ -676,7 +677,7 @@ void channels_key(int k)
 		*p++ = '|'; p = put_u(p, c->rx, 1, ' '); *p++ = '|'; p = put_u(p, c->tx, 1, ' '); *p++ = '|'; p = put_u(p, c->rx_tone, 1, ' ');
 		*p++ = '|'; p = put_u(p, c->tx_tone, 1, ' '); *p++ = '|'; *p++ = c->wide ? '1' : '0'; *p = 0;
 		if (rv.mode != 1) { ui_toast("Sharing goes over DMR: switch to DMR"); return; }
-		ui_toast(radio_text_send(t) ? "Channel shared" : radio_tx_why());
+		ui_toast(radio_text_send(t) ? "Channel shared" : ui_tr_radio_notice(radio_tx_why()));
 		return;
 	}
 	if (k == K_HASH && ch_zone == ZONE_MEM && ui_screen_list()->count) { ch_edit = 1; ch_name[0] = 0; ch_tap = -1; channels_draw(); return; }

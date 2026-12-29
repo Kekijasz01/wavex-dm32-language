@@ -26,6 +26,7 @@
 #include "route.h"
 #include "settings.h"
 #include "ui.h"
+#include "language.h"
 
 // WaveX DM-32, the APRS app: the stations heard, a station's card, messages, the map, Setup.
 //   List: OK a station's card  1 messages  9 Setup  0 map  P2 beacon now  # beacon timer  * your callsign
@@ -665,7 +666,7 @@ static char *bk_age(char *p, uint32_t s)	// "45 s ago", "12 min ago", "2 h ago"
 }
 static void aprs_beacon_draw(int full)
 {
-	char t[64], *p;
+	char t[112], *p;
 	if (full) {
 		app_title("My beacon");
 		gfx_fill(0, 50, SAFE_W, SAFE_H - 50, C_BG);
@@ -688,7 +689,7 @@ static void aprs_beacon_draw(int full)
 	const char *last = radio_beacon_last(&try_s, &ok_s, &by_dmr);
 	if (ok_s == 0xFFFFFFFFu) put_s(t, "none yet"); else { p = bk_age(t, ok_s); if (by_dmr) put_s(p, ", DMR"); }
 	bk_line(5, "Last sent", t, ok_s == 0xFFFFFFFFu ? C_DIM : C_TEXT);
-	if (!last) put_s(t, "--"); else if (try_s == ok_s) put_s(t, "sent"); else { p = put_s(t, last); p = put_s(p, ", "); bk_age(p, try_s); }
+	if (!last) put_s(t, "--"); else if (try_s == ok_s) put_s(t, "sent"); else { p = put_s(t, ui_tr_radio_notice(last)); p = put_s(p, ", "); bk_age(p, try_s); }
 	bk_line(6, "Last try", t, !last || try_s == ok_s ? C_DIM : C_ORANGE);
 	uint16_t dmin = (uint16_t)(aprs_now_min() - aprs_digi_min);
 	if (aprs_digi_by[0] && ok_s != 0xFFFFFFFFu && (uint32_t)dmin * 60 <= ok_s + 60) { p = put_s(t, aprs_digi_by); p = put_s(p, ", "); put_ago(p, aprs_digi_min); }
@@ -833,7 +834,7 @@ void aprs_key(int k)
 	}
 	if (aprs_ui.view == AV_GROUP) { aprs_group_key(k); return; }
 	if (aprs_ui.view == AV_BEACON) {		// 1.5: My beacon
-		if (k == K_P2) { const char *w = radio_beacon(); aprs_beacon_draw(0); ui_toast(w); }
+		if (k == K_P2) { const char *w = radio_beacon(); aprs_beacon_draw(0); ui_toast(ui_tr_radio_notice(w)); }
 		else if (k == K_HASH) { saved.beacon = beacon_next(saved.beacon); settings_dirty(); aprs_beacon_draw(0); }
 		else if (k == K_STAR) { aprs_ui.call_edit = 1; aprs_ui.call_len = (int)strlen(saved.call); aprs_ui.tap_key = 0; aprs_ui.view = AV_LIST; aprs_list_set(); aprs_draw(); }
 		return;
@@ -934,7 +935,7 @@ void aprs_key(int k)
 	if (k == K_2) { aprs_ui.view = AV_BEACON; aprs_beacon_draw(1); return; }	// 1.5: My beacon
 	if (k == K_STAR) { aprs_ui.call_edit = 1; aprs_ui.call_len = (int)strlen(saved.call); aprs_ui.tap_key = 0; aprs_draw(); return; }
 	if (k == K_HASH) { saved.beacon = beacon_next(saved.beacon); settings_dirty(); aprs_draw(); return; }
-	if (k == K_P2) { const char *w = radio_beacon(); aprs_draw(); ui_toast(w); return; }
+	if (k == K_P2) { const char *w = radio_beacon(); aprs_draw(); ui_toast(ui_tr_radio_notice(w)); return; }
 	if (k == K_OK && aprs_ui.list->count) { aprs_info_i = aprs_ui.list->selected; aprs_ui.view = AV_INFO; aprs_draw(); return; }
 	list_key(aprs_ui.list, k);
 }

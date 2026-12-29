@@ -19,6 +19,7 @@
 #include "route.h"
 #include "settings.h"
 #include "ui.h"
+#include "language.h"
 #include "sweep_tools.h"
 #include "ysf.h"
 #include "name_entry.h"
@@ -99,7 +100,7 @@ void wiresx_open(void) { memset(WXL, 0, sizeof *WXL); ysf_wx_list = WXL; wx_view
 static void wiresx_ask(int kind, int start)
 {
 	if (start < 1) start = 1;
-	if (!radio_ysf_wx(kind, (uint32_t)start, kind == 5 ? wx_finding ? wx_find : "FCS" : 0)) { ui_toast(radio_tx_why()); return; }
+	if (!radio_ysf_wx(kind, (uint32_t)start, kind == 5 ? wx_finding ? wx_find : "FCS" : 0)) { ui_toast(ui_tr_radio_notice(radio_tx_why())); return; }
 	if (start <= 1) { WXL->n = 0; WXL->total = 0; }	// a fresh browse clears the list; a "more" page appends to it (deduped)
 	WXL->done = 0; WXL->seq++;
 	wx_kind = kind; wx_start = start; wx_wait_ms = 0; wx_view = 1; ui_screen_list()->selected = 0;
@@ -107,7 +108,7 @@ static void wiresx_ask(int kind, int start)
 }
 static void wiresx_connect(const char *id)	// connect to a browsed room, echoing its exact ID (numeric or a node code like "***P0")
 {
-	if (!radio_ysf_wx_id(id)) { ui_toast(radio_tx_why()); return; }
+	if (!radio_ysf_wx_id(id)) { ui_toast(ui_tr_radio_notice(radio_tx_why())); return; }
 	char t[32]; put_s(put_s(t, "Connecting to "), id); ui_toast(t);
 	wx_view = 0; ui_screen_list()->selected = 0; wiresx_draw(1);		// back to the node page to watch the status go Not linked -> Linked
 }
@@ -138,13 +139,13 @@ void wiresx_key(int k)
 	if (k >= K_0 && k <= K_9) { if (wx_n < 5) { wx_room_in = wx_room_in * 10 + (uint32_t)(k - K_0); wx_n++; } wiresx_draw(0); return; }
 	if (k == K_HASH && wx_n == 3) {		// an FCS room by DTMF: "A" and its three digits
 		char d[5] = { 'A', (char)('0' + wx_room_in / 100), (char)('0' + wx_room_in / 10 % 10), (char)('0' + wx_room_in % 10), 0 };
-		if (!radio_ysf_dtmf(d)) { ui_toast(radio_tx_why()); return; }
+		if (!radio_ysf_dtmf(d)) { ui_toast(ui_tr_radio_notice(radio_tx_why())); return; }
 		ui_toast("Linking the FCS room..."); wx_n = 0; wx_room_in = 0; wiresx_draw(0); return;
 	}
 	int cmd = k == K_OK ? 1 : k == K_HASH ? 2 : k == K_STAR ? 3 : 0;
 	if (!cmd) return;
 	if (cmd == 2 && wx_n != 5) { ui_toast("5 digits: a room ID   3: FCS"); return; }
-	if (!radio_ysf_wx(cmd, wx_room_in, 0)) { ui_toast(radio_tx_why()); return; }
+	if (!radio_ysf_wx(cmd, wx_room_in, 0)) { ui_toast(ui_tr_radio_notice(radio_tx_why())); return; }
 	ui_toast(cmd == 1 ? "Searching the node..." : cmd == 2 ? "Connecting..." : "Disconnecting...");
 	if (cmd == 2) { wx_n = 0; wx_room_in = 0; wiresx_draw(0); }
 }

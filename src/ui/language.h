@@ -19,3 +19,6 @@ ui_language_t ui_language_get(void);
 
 const char *ui_tr(ui_text_id_t id);
 const char *ui_tr_english(ui_text_id_t id);
+
+// Localize a firmware diagnostic just before drawing it. Dynamic results are temporary.
+const char *ui_tr_radio_notice(const char *message);

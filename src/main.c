@@ -18,6 +18,7 @@
 #include "settings.h"
 #include "codec.h"
 #include "ui.h"
+#include "ui/language.h"
 #include "track.h"
 #include "boot.h"
 
@@ -189,7 +190,7 @@ int main(void)
 	backlight(1);
 	// 1.1: a restart after a crash says so; the watchdog (Settings > Watchdog) unless SK2 is held at power-on
 	if (crash_log.magic == CRASH_MAGIC && crash_log.fresh) { crash_log.fresh = 0; ui_toast("Restarted after a crash: Tools > Radio check"); }
-	{ const char *n = radio_boot_note(); if (n) ui_toast(n); }
+	{ const char *n = radio_boot_note(); if (n) ui_toast(ui_tr_radio_notice(n)); }
 #ifdef WAVEX_NORPT
 	{ int n = radio_boot_clean();	// a personal build kept clean: its one-time clean-up ran (radio.c)
 	  if (n >= 0) {

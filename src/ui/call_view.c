@@ -20,6 +20,7 @@
 #include "route.h"
 #include "settings.h"
 #include "ui.h"
+#include "language.h"
 #include "voice.h"
 
 // WaveX DM-32: the Call app. A phone-style private DMR call to another WaveX radio by its DMR ID:
@@ -253,7 +254,7 @@ static void cl_send(char kind)		// busy transmitting: it goes when the transmiss
 {
 	if (rv.tx) { cl_pend = kind; return; }
 	cl_pend = 0;
-	if (!radio_call_signal(cl_peer, kind)) ui_toast(radio_tx_why());
+	if (!radio_call_signal(cl_peer, kind)) ui_toast(ui_tr_radio_notice(radio_tx_why()));
 }
 static void cl_finish(const char *why, int kind_rec)
 {
@@ -347,7 +348,7 @@ void call_key(int k)
 		else if (k == K_P1) { cl_mute = !cl_mute; rf_mute(cl_mute); cl_bar(); }
 		else if (k == K_P2 && cl_state == CL_TALK) {	// hands-free talk
 			if (rv.tx) { radio_ptt(0); cl_hf = 0; }
-			else if (!radio_ptt(1)) ui_toast(radio_tx_why());
+			else if (!radio_ptt(1)) ui_toast(ui_tr_radio_notice(radio_tx_why()));
 			else cl_hf = 1;			// (call_tick lights the button and says "Talking" when rv.tx changes)
 		}
 		return;
@@ -406,7 +407,7 @@ void call_key(int k)
 	if (k == K_STAR || k == K_HASH) {		// * radio check, # call alert, to the number typed
 		if (!cl_num) { ui_toast(k == K_STAR ? "Type an ID, then * to check it" : "Type an ID, then # to alert it"); return; }
 		if (!cl_dmr_on()) return;
-		if (!radio_call_signal(cl_num, k == K_STAR ? 'P' : 'L')) { ui_toast(radio_tx_why()); return; }
+		if (!radio_call_signal(cl_num, k == K_STAR ? 'P' : 'L')) { ui_toast(ui_tr_radio_notice(radio_tx_why())); return; }
 		if (k == K_STAR) { cl_check_id = cl_num; cl_check_ms = 0; ui_toast("Radio check sent"); } else ui_toast("Call alert sent");
 		return;
 	}

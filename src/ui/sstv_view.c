@@ -20,6 +20,7 @@
 #include "sstv.h"
 #include "sstvtx.h"
 #include "ui.h"
+#include "language.h"
 
 // ---- SSTV. The picture (sstv.c) is drawn line by line as it comes, 220 x 176 below the title; it isn't kept
 // in RAM (there is no room), so it stays only while this app is open. Its frequency is kept in saved.x[60..63]
@@ -253,7 +254,7 @@ static void sx_send(void)
 	while (keys_scan() != K_NONE) { delay_ms(10); wd_feed(); }	// (the key that asked for it, let go first)
 	if (fm_playing()) fm_toggle();			// broadcast FM pauses, as for PTT
 	sx_setup();
-	if (!radio_ptt(1)) { ui_toast(radio_tx_why()); return; }
+	if (!radio_ptt(1)) { ui_toast(ui_tr_radio_notice(radio_tx_why())); return; }
 	gfx_fill(0, SSTV_Y + SSTV_H, SAFE_W, SAFE_H - SSTV_Y - SSTV_H, C_BG);
 	gfx_fill(8, SX_BAR_Y, 204, 8, C_GROUP);
 	p = put_s(t, "Sending "); p = put_s(p, sstvtx_name(sx_mode)); p = put_s(p, " on "); put_freq(p, radio_tx_hz(), 4);
