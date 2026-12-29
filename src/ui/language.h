@@ -18,3 +18,4 @@ void ui_language_set(ui_language_t language);
 ui_language_t ui_language_get(void);
 
 const char *ui_tr(ui_text_id_t id);
+const char *ui_tr_english(ui_text_id_t id);

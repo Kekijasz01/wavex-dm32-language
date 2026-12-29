@@ -328,6 +328,77 @@ LANG_TEXT(SET_MSG_PORT_PC,                "PC link: the WaveX PC page can connec
 LANG_TEXT(SET_MSG_PIN_SET,                "PIN set")
 
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+// SHARED DIALOGS AND PC LINK
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    // ===============================================
+    // Number entry
+    // ===============================================
+LANG_TEXT(NUM_CUSTOM_OFFSET,              "Custom offset")
+LANG_TEXT(NUM_APRS_FREQ,                  "APRS frequency")
+LANG_TEXT(NUM_LOCAL_TIME_PREFIX,          "Local time ")
+LANG_TEXT(NUM_NO_GPS_TIME,                "No time yet (GPS)")
+LANG_TEXT(NUM_TIMEZONE_HINT,              "Up Dn: change   or type 545 = 5:45")
+LANG_TEXT(NUM_APRS_HINT,                  "Type 144630 for 144.630 MHz")
+LANG_TEXT(NUM_APRS_RANGE,                 "144.000 to 148.000 MHz")
+LANG_TEXT(NUM_OFFSET_HINT,                "Type kHz: 7600 = 7.6 MHz")
+LANG_TEXT(NUM_CHANNEL_TG_HINT,            "On this channel until you change it")
+LANG_TEXT(NUM_DMR_TG_HINT,                "Any DMR talk group number")
+LANG_TEXT(NUM_SIGN_SAVE_HINT,             "#: + / -   OK: save   Back: delete")
+LANG_TEXT(NUM_SAVE_HINT,                  "OK: save   Back: delete")
+LANG_TEXT(NUM_APRS_SAVED,                 "APRS frequency saved")
+LANG_TEXT(NUM_OFFSET_SAVED,               "Offset saved")
+LANG_TEXT(NUM_TIMEZONE_RANGE,             "Minutes 00-59, up to 14:00")
+LANG_TEXT(NUM_TIMEZONE_SAVED,             "Time zone saved")
+LANG_TEXT(NUM_CHANNEL_TG_SAVED,           "Talk group on this channel\n(until you change channel)")
+LANG_TEXT(NUM_TG_SAVED,                   "Talk group saved")
+
+    // ===============================================
+    // PIN
+    // ===============================================
+LANG_TEXT(PIN_CHOOSE,                     "Choose a 4-digit PIN")
+LANG_TEXT(PIN_REPEAT,                     "Type it again")
+LANG_TEXT(PIN_ENTER,                      "Enter your PIN")
+LANG_TEXT(PIN_CANCEL_HINT,                "Back: cancel")
+LANG_TEXT(PIN_DELETE_HINT,                "Back: delete a digit")
+LANG_TEXT(PIN_MISMATCH,                   "They didn't match: again")
+LANG_TEXT(PIN_WRONG,                      "Wrong PIN")
+
+    // ===============================================
+    // PC link
+    // ===============================================
+LANG_TEXT(PC_COUNT_SEPARATOR,             " of ")
+LANG_TEXT(PC_DONE,                        "PC link: done")
+LANG_TEXT(PC_KEEP_CABLE,                  "Keep the cable in")
+LANG_TEXT(PC_RADIO_ON,                    "and the radio on until it is done")
+LANG_TEXT(PC_BACK_HINT,                   "Any key: back")
+LANG_TEXT(PC_READ_SETTINGS,               "Reading settings")
+LANG_TEXT(PC_WRITE_SETTINGS,              "Writing settings")
+LANG_TEXT(PC_SETTINGS_SAVED,              "Settings saved\nTurn the radio off and on")
+LANG_TEXT(PC_SETTINGS_FAILED,             "Settings: saving failed")
+LANG_TEXT(PC_WRITE_BOOT,                  "Writing start-up picture")
+LANG_TEXT(PC_BOOT_WRITTEN,                "Start-up picture written")
+LANG_TEXT(PC_WRITE_IDS,                   "Writing DMR IDs")
+LANG_TEXT(PC_IDS_WRITTEN,                 "DMR IDs written")
+LANG_TEXT(PC_WRITE_REPEATERS,             "Writing repeaters")
+LANG_TEXT(PC_REPEATERS_WRITTEN,           "Repeaters written")
+LANG_TEXT(PC_WRITE_CHANNELS,              "Writing channels")
+LANG_TEXT(PC_CHANNELS_WRITTEN,            "Channels written")
+LANG_TEXT(PC_READ_CHANNELS,               "Reading channels")
+LANG_TEXT(PC_CONTACTS_WRITTEN,            "Contacts written")
+LANG_TEXT(PC_READ_CONTACTS,               "Reading contacts")
+LANG_TEXT(PC_WAYPOINTS_WRITTEN,           "Waypoints written")
+LANG_TEXT(PC_READ_WAYPOINTS,              "Reading waypoints")
+LANG_TEXT(PC_READ_GPS_TRACK,              "Reading GPS track")
+LANG_TEXT(PC_SATELLITES_WRITTEN,          "Satellites written")
+LANG_TEXT(PC_WRITE_SATELLITES,            "Writing satellites")
+LANG_TEXT(PC_READ_BOOT,                   "Reading start-up picture")
+LANG_TEXT(PC_READ_IDS,                    "Reading DMR IDs")
+LANG_TEXT(PC_READ_REPEATERS,              "Reading repeaters")
+LANG_TEXT(PC_READ_SATELLITES,             "Reading satellites")
+LANG_TEXT(PC_READ_ZONES,                  "Reading zones")
+
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // DIGITAL MODES
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

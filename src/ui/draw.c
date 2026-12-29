@@ -112,16 +112,19 @@ void wrap2(const font_t *f, const char *s, int w, char *l1, char *l2)
 		while (*s == ' ') s++;
 		t[0] = 0;
 		while (s[k] && k < 76) {
-			t[k] = s[k]; t[k + 1] = 0;
+			int end = k + 1;
+			while (((uint8_t)s[end] & 0xC0) == 0x80) end++;
+			if (end > 76) break;
+			memcpy(t + k, s + k, end - k); t[end] = 0;
 			if (gfx_text_w(f, t) > w) break;
 			if (s[k] == ' ') sp = k;
-			k++;
+			k = end;
 		}
 		if (s[k] && sp) k = sp;			// over the width: back to the last space
 		t[k] = 0; s += k;
 		if (ln == 1) {
 			while (*s == ' ') s++;
-			if (*s) { int n = (int)strlen(t); while (n > 0 && gfx_text_w(f, t) + gfx_text_w(f, "..") > w) t[--n] = 0; t[n] = '.'; t[n + 1] = '.'; t[n + 2] = 0; }	// more than two lines
+			if (*s) { int n = (int)strlen(t); while (n > 0 && gfx_text_w(f, t) + gfx_text_w(f, "..") > w) n = utf8_pop(t, n); t[n] = '.'; t[n + 1] = '.'; t[n + 2] = 0; }	// more than two lines
 		}
 	}
 }

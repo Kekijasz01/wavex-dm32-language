@@ -328,6 +328,77 @@ LANG_TEXT(SET_MSG_PORT_PC,                "PC-kapcsolat: WaveX PC-oldal\ncsatlak
 LANG_TEXT(SET_MSG_PIN_SET,                "PIN beállítva")
 
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+// SHARED DIALOGS AND PC LINK
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    // ===============================================
+    // Number entry
+    // ===============================================
+LANG_TEXT(NUM_CUSTOM_OFFSET,              "Egyéni eltolás")
+LANG_TEXT(NUM_APRS_FREQ,                  "APRS-frekvencia")
+LANG_TEXT(NUM_LOCAL_TIME_PREFIX,          "Helyi idő ")
+LANG_TEXT(NUM_NO_GPS_TIME,                "Még nincs GPS-idő")
+LANG_TEXT(NUM_TIMEZONE_HINT,              "Fel/Le: váltás  vagy 545 = 5:45")
+LANG_TEXT(NUM_APRS_HINT,                  "144630 bevitele: 144.630 MHz")
+LANG_TEXT(NUM_APRS_RANGE,                 "144.000-148.000 MHz")
+LANG_TEXT(NUM_OFFSET_HINT,                "kHz bevitele: 7600 = 7.6 MHz")
+LANG_TEXT(NUM_CHANNEL_TG_HINT,            "Csatornaváltásig érvényes")
+LANG_TEXT(NUM_DMR_TG_HINT,                "Bármely DMR-beszédcsoport")
+LANG_TEXT(NUM_SIGN_SAVE_HINT,             "#: +/-  OK: mentés  Vissza: töröl")
+LANG_TEXT(NUM_SAVE_HINT,                  "OK: mentés   Vissza: törlés")
+LANG_TEXT(NUM_APRS_SAVED,                 "APRS-frekvencia mentve")
+LANG_TEXT(NUM_OFFSET_SAVED,               "Eltolás mentve")
+LANG_TEXT(NUM_TIMEZONE_RANGE,             "Perc: 00-59, max. 14:00")
+LANG_TEXT(NUM_TIMEZONE_SAVED,             "Időzóna mentve")
+LANG_TEXT(NUM_CHANNEL_TG_SAVED,           "Beszédcsoport beállítva\n(csatornaváltásig)")
+LANG_TEXT(NUM_TG_SAVED,                   "Beszédcsoport mentve")
+
+    // ===============================================
+    // PIN
+    // ===============================================
+LANG_TEXT(PIN_CHOOSE,                     "Adj meg 4 jegyű PIN-t")
+LANG_TEXT(PIN_REPEAT,                     "Add meg újra")
+LANG_TEXT(PIN_ENTER,                      "Add meg a PIN-t")
+LANG_TEXT(PIN_CANCEL_HINT,                "Vissza: mégse")
+LANG_TEXT(PIN_DELETE_HINT,                "Vissza: számjegy törlése")
+LANG_TEXT(PIN_MISMATCH,                   "Nem egyezik: add meg újra")
+LANG_TEXT(PIN_WRONG,                      "Hibás PIN")
+
+    // ===============================================
+    // PC link
+    // ===============================================
+LANG_TEXT(PC_COUNT_SEPARATOR,             " / ")
+LANG_TEXT(PC_DONE,                        "PC-kapcsolat: kész")
+LANG_TEXT(PC_KEEP_CABLE,                  "Ne húzd ki a kábelt")
+LANG_TEXT(PC_RADIO_ON,                    "a rádió maradjon bekapcsolva")
+LANG_TEXT(PC_BACK_HINT,                   "Bármely gomb: vissza")
+LANG_TEXT(PC_READ_SETTINGS,               "Beállítások olvasása")
+LANG_TEXT(PC_WRITE_SETTINGS,              "Beállítások írása")
+LANG_TEXT(PC_SETTINGS_SAVED,              "Beállítások mentve\nIndítsd újra a rádiót")
+LANG_TEXT(PC_SETTINGS_FAILED,             "Beállítások mentési hibája")
+LANG_TEXT(PC_WRITE_BOOT,                  "Indítókép írása")
+LANG_TEXT(PC_BOOT_WRITTEN,                "Indítókép mentve")
+LANG_TEXT(PC_WRITE_IDS,                   "DMR-azonosítók írása")
+LANG_TEXT(PC_IDS_WRITTEN,                 "DMR-azonosítók mentve")
+LANG_TEXT(PC_WRITE_REPEATERS,             "Átjátszók írása")
+LANG_TEXT(PC_REPEATERS_WRITTEN,           "Átjátszók mentve")
+LANG_TEXT(PC_WRITE_CHANNELS,              "Csatornák írása")
+LANG_TEXT(PC_CHANNELS_WRITTEN,            "Csatornák mentve")
+LANG_TEXT(PC_READ_CHANNELS,               "Csatornák olvasása")
+LANG_TEXT(PC_CONTACTS_WRITTEN,            "Névjegyek mentve")
+LANG_TEXT(PC_READ_CONTACTS,               "Névjegyek olvasása")
+LANG_TEXT(PC_WAYPOINTS_WRITTEN,           "Útpontok mentve")
+LANG_TEXT(PC_READ_WAYPOINTS,              "Útpontok olvasása")
+LANG_TEXT(PC_READ_GPS_TRACK,              "GPS-nyomvonal olvasása")
+LANG_TEXT(PC_SATELLITES_WRITTEN,          "Műholdadatok mentve")
+LANG_TEXT(PC_WRITE_SATELLITES,            "Műholdadatok írása")
+LANG_TEXT(PC_READ_BOOT,                   "Indítókép olvasása")
+LANG_TEXT(PC_READ_IDS,                    "DMR-azonosítók olvasása")
+LANG_TEXT(PC_READ_REPEATERS,              "Átjátszók olvasása")
+LANG_TEXT(PC_READ_SATELLITES,             "Műholdadatok olvasása")
+LANG_TEXT(PC_READ_ZONES,                  "Zónák olvasása")
+
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // DIGITAL MODES
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

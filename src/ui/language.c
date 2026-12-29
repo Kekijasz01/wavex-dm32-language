@@ -70,3 +70,11 @@ const char *ui_tr(ui_text_id_t id)
 
     return text ? text : "?";
 }
+
+// The canonical English key for legacy status strings, regardless of the current language.
+const char *ui_tr_english(ui_text_id_t id)
+{
+    if ((unsigned)id >= TXT_COUNT || !english[id])
+        return "?";
+    return english[id];
+}
