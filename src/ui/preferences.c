@@ -407,7 +407,7 @@ ui_preference_effect_t ui_preferences_apply(int i, int restoring)	// a row's val
 			else ui_toast(v ? ui_tr(TXT_SET_MSG_TRUNK_ON) : ui_tr(TXT_SET_MSG_TRUNK_OFF));
 		}
 		break;
-	case SET_PORT: port_set_mode(v); if (!restoring) ui_toast(v == PORT_HOTSPOT ? ui_tr(TXT_SET_MSG_PORT_HOTSPOT) : v == PORT_KISS ? ui_tr(TXT_SET_MSG_PORT_KISS) : v == PORT_CAT ? ui_tr(TXT_SET_MSG_PORT_CAT) : v == PORT_NMEA ? ui_tr(TXT_SET_MSG_PORT_NMEA) : ui_tr(TXT_SET_MSG_PORT_PC)); break;
+	case SET_PORT: port_set_mode(v); if (!restoring) ui_toast(v == PORT_HOTSPOT ? ui_tr(TXT_SET_MSG_PORT_HOTSPOT) : v == PORT_KISS ? ui_tr(TXT_SET_MSG_PORT_KISS) : v == PORT_CAT ? ui_tr(TXT_SET_MSG_PORT_CAT) : v == PORT_NMEA ? ui_tr(TXT_SET_MSG_PORT_NMEA) : v == PORT_NET ? ui_tr(TXT_NET_ON) : ui_tr(TXT_SET_MSG_PORT_PC)); break;
 	case SET_VOX: case SET_DECODE: case SET_MDC: case SET_PERMIT: analog_apply(); break;
 	case SET_THEME: gfx_theme(v == 8 ? (rv.hour >= 7 && rv.hour < 19 ? 3 : 0) : v == 9 ? 8 : v == 17 ? 15 : v >= 10 ? aprs_theme(v) : v); if (!restoring) effect = UI_PREF_RETHEME; break;	// Auto: Light by day, WaveX at night	// the whole screen in the new colours
 	case SET_DLEVEL: voice_agc(v); break;

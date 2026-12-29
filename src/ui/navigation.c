@@ -606,7 +606,7 @@ static void sat_page_data(int full, const look_t *L, double now)
 	const pass_t *ps = &passes[sat_view];
 	if (full) gfx_round(CARD_X, 52, CARD_W, 212, 14, C_CARD, C_BG);
 	gfx_fill(12, 58, 198, 34, C_CARD);
-	p = put_s(t, "Az "); p = put_u(p, (uint32_t)L->az, 1, ' '); p = put_s(p, "   El ");
+	p = put_s(t, ui_tr(TXT_SAT_AZ_SHORT)); p = put_u(p, (uint32_t)L->az, 1, ' '); p = put_s(p, ui_tr(TXT_SAT_EL_SHORT));
 	if (L->el < 0) { *p++ = '-'; p = put_u(p, (uint32_t)(-L->el), 1, ' '); } else p = put_u(p, (uint32_t)L->el, 1, ' ');
 	gfx_text(&f_big, 16, 58, t, L->el > 0 ? C_GREEN : C_TEXT, C_CARD);
 	p = put_u(t, (uint32_t)L->range_km, 1, ' '); put_s(p, " km");
@@ -627,7 +627,7 @@ static void sat_page_data(int full, const look_t *L, double now)
 		p = put_local(t, ps->rise_jd); p = put_s(p, " - "); p = put_local(p, ps->set_jd); *p = 0;
 		p = put_u(r, (uint32_t)((ps->set_jd - ps->rise_jd) * 1440.0 + 0.5), 1, ' '); put_s(p, " min");
 		sat_line(184, t, C_TEXT, r, C_DIM);
-		p = put_s(t, "Az "); p = put_u(p, (uint32_t)ps->rise_az, 1, ' '); p = put_s(p, " > "); p = put_u(p, (uint32_t)ps->max_az, 1, ' '); p = put_s(p, " > "); *put_u(p, (uint32_t)ps->set_az, 1, ' ') = 0;
+		p = put_s(t, ui_tr(TXT_SAT_AZ_SHORT)); p = put_u(p, (uint32_t)ps->rise_az, 1, ' '); p = put_s(p, " > "); p = put_u(p, (uint32_t)ps->max_az, 1, ' '); p = put_s(p, " > "); *put_u(p, (uint32_t)ps->set_az, 1, ' ') = 0;
 		sat_line(202, t, C_DIM, 0, 0);
 		p = put_s(t, ui_tr(TXT_SAT_THEN));
 		for (int k = 0; k < 2; k++) if (sat_nx[k].state == 2) { p = put_local(p, sat_nx[k].rise_jd); *p++ = ' '; *p++ = '('; p = put_u(p, (uint32_t)(sat_nx[k].max_el + 0.5), 1, ' '); p = put_s(p, ")  "); }
@@ -686,11 +686,11 @@ static void sat_page_sky(int full, const look_t *L, double now)
 	int key = x | y << 9 | (L->el > 0) << 18 | trk_n << 19 | pass << 24;
 	if (key != sat_last) { sat_last = key; sat_sky(cx, cy, r, L, pass); }
 	*put_u(t, (uint32_t)L->az, 3, '0') = 0; nav_corner(0, "AZ", t, NV_AMB);
-	p = t; if (L->el < 0) *p++ = '-'; *put_u(p, (uint32_t)(L->el < 0 ? -L->el : L->el), 1, ' ') = 0; nav_corner(1, "EL", t, L->el > 0 ? C_GREEN : C_DIM);
+	p = t; if (L->el < 0) *p++ = '-'; *put_u(p, (uint32_t)(L->el < 0 ? -L->el : L->el), 1, ' ') = 0; nav_corner(1, ui_tr(TXT_SAT_EL_LABEL), t, L->el > 0 ? C_GREEN : C_DIM);
 	int have = sat_when(lab, t, now);
 	nav_corner(2, lab, t, !have ? C_DIM : sat_class(sat_view, now) == 0 ? C_GREEN : C_CYAN);
 	if (have) *put_u(t, (uint32_t)(ps->max_el + 0.5), 1, ' ') = 0; else put_s(t, "--");
-	nav_corner(3, "MAX EL", t, have && ps->max_el >= 10.0 ? C_TEXT : C_DIM);
+	nav_corner(3, ui_tr(TXT_SAT_MAX_EL), t, have && ps->max_el >= 10.0 ? C_TEXT : C_DIM);
 	if (have) { p = put_local(t, ps->rise_jd); p = put_s(p, " - "); *put_local(p, ps->set_jd) = 0; } else put_s(t, "--");
 	nav_row(0, ui_tr(TXT_SAT_PASS), t, C_TEXT);
 	uint32_t dn = (uint32_t)((int32_t)doppler(d->down, L->rate_kms, 0) + sat_trim), up = doppler(d->up, L->rate_kms, 1);
@@ -709,7 +709,7 @@ static void sat_page_point(int full, const look_t *L, double now)
 	int key = rot | (hdg + 1) << 9 | az << 18 | moving << 27 | up << 28;
 	if (key != sat_last) { sat_last = key; nav_dial(cx, cy, r, rot, hdg, moving, az, up); }
 	*put_u(t, (uint32_t)az, 3, '0') = 0; nav_corner(0, "AZ T", t, NV_AMB);
-	p = t; if (L->el < 0) *p++ = '-'; *put_u(p, (uint32_t)(L->el < 0 ? -L->el : L->el), 1, ' ') = 0; nav_corner(1, "EL", t, up ? C_GREEN : C_DIM);
+	p = t; if (L->el < 0) *p++ = '-'; *put_u(p, (uint32_t)(L->el < 0 ? -L->el : L->el), 1, ' ') = 0; nav_corner(1, ui_tr(TXT_SAT_EL_LABEL), t, up ? C_GREEN : C_DIM);
 	if (hdg < 0) put_s(t, "---"); else *put_u(t, (uint32_t)hdg, 3, '0') = 0;
 	nav_corner(2, ui_tr(TXT_NAV_COG_T), t, moving ? NV_B1 : C_DIM);
 	int have = sat_when(lab, t, now);

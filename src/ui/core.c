@@ -205,7 +205,7 @@ static int chan_zone(void)	// a zone with channels: the radio's own, else the fi
 }
 static void ch_note(void)	// 1.3: "CH" and the zone: the step of the mode button's round that is the channels
 {
-	char t[40], *p = put_s(t, "CH  "); strncpy(p, ui_zone_name(radio_zone()), 16); p[16] = 0;
+	char t[40], *p = put_s(t, ui_tr(TXT_UI_CH_SHORT_PREFIX)); const char *name = ui_zone_name(radio_zone()); int n = utf8_prefix_len(name, 16); memcpy(p, name, n); p[n] = 0;
 	toast_c(t, C_TEAL);
 }
 static void to_channels(void)
@@ -270,7 +270,7 @@ static void key_action(int a)
 	case 7: { int was = radio_is_vfo() ? 0 : vfo_clean(); radio_toggle_vfo(); if (screen == S_HOME) home_draw(); vfo_clean_note(was); return; }	// (1.3: the VFO comes up clean)
 	case 8: { int z = radio_zone(), zc = zone_count();
 		for (int k = 0; k < zc; k++) { z = (z + 1) % zc; if (zone_len(z)) break; }
-		radio_select(z, 0); { char t[80], *p = put_s(t, ui_tr(TXT_UI_ZONE_PREFIX)); strncpy(p, ui_zone_name(z), 16); p[16] = 0; toast(t); }
+		radio_select(z, 0); { char t[80], *p = put_s(t, ui_tr(TXT_UI_ZONE_PREFIX)); const char *name = ui_zone_name(z); int n = utf8_prefix_len(name, 16); memcpy(p, name, n); p[n] = 0; toast(t); }
 		if (screen == S_HOME) home_draw();
 		return; }
 	case 9: ui_setting(SET_POWER)->v = (uint8_t)((ui_setting(SET_POWER)->v + 1) % 3); settings_apply(SET_POWER);

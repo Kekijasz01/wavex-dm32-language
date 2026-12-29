@@ -45,6 +45,7 @@ int main(void)
         check_fixed((ui_text_id_t)id);
     check_fixed(TXT_UI_TRANSMITTING);
     check_fixed(TXT_UI_NO_VOICE_CODEC);
+    for (int id = TXT_CLONE_NEED_PC; id <= TXT_CLONE_SAVE_FAILED; id++) check_fixed((ui_text_id_t)id);
 
     // Check a generated status and verify that the original channel name is unchanged.
     assert(!strcmp(ui_tr_radio_notice("Roamed: Test-Ő"), "Átjátszóváltás: Test-Ő"));

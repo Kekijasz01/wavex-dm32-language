@@ -6,6 +6,7 @@
 #include "../src/rf.h"
 #include "../src/flash.h"
 #include "../src/settings.h"
+#include "../src/port.h"
 #include "../src/ui.h"
 
 rf_status_t rf = { 'A', 0, 0, 0, 55, 0, -128, 0, 0, 0, 0 };
@@ -337,8 +338,8 @@ dmr_sig_t dmr_sig;
 int dmr_send_sig(uint32_t a, int b, uint32_t c, uint32_t d, char k) { return 1; }
 void sim_sig(char k) { if (!saved.dmr_id) saved.dmr_id = 3136001; dmr_sig.src = 3187654; dmr_sig.dst = saved.dmr_id; dmr_sig.kind = k; dmr_sig.seq++; }
 int dmr_send_position(uint32_t a, int b, uint32_t c, uint32_t d, int32_t e, int32_t f) { sim_dmr_pos++; sim_pos_left = 80; return 1; }
-void port_set_mode(int m) { (void)m; }
-int port_mode(void) { return 0; }
+void port_set_mode(int m) { saved.x[101] = (uint8_t)m; settings_dirty(); }
+int port_mode(void) { return saved.x[101] < PORT_N ? saved.x[101] : PORT_PC; }
 void port_kiss_ax25(const uint8_t *f, int n) { (void)f; (void)n; }
 int hotspot_on(void) { return 0; }
 #include "../src/m17.h"
@@ -372,7 +373,9 @@ int ysftx_wx_req(int cmd, uint32_t r, const char *n, uint8_t s, uint8_t o[60]) {
 void ysftx_dtmf(const ysftx_cfg_t *c, const char *k) { (void)c; (void)k; } int ysftx_dtmf_done(void) { return 1; }
 int ysftx_wx_connect_id(const char *id, uint8_t serial, uint8_t out[20]) { (void)id; (void)serial; (void)out; return 20; }	// 1.8 (PR #207)
 void fsk4_idle(int on) { (void)on; }	// 1.8 (#213): the dPMR hunt gate (no demodulator here)
-int net_up(void) { return 0; } uint32_t net_hits(void) { return 0; }
+static int sim_net_up; static uint32_t sim_net_hits;
+void sim_net_link(int up, uint32_t hits) { sim_net_up = up; sim_net_hits = hits; }
+int net_up(void) { return sim_net_up; } uint32_t net_hits(void) { return sim_net_hits; }
 void net_sstv_row(const uint16_t *px, int y0, int y1) { (void)px; (void)y0; (void)y1; }
 int net_audio_on(void) { return 0; } void net_audio(const int16_t *s, int n) { (void)s; (void)n; }
 void dmr_set_alias(const char *t) { (void)t; }

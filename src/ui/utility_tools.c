@@ -25,43 +25,40 @@
 #include "version.h"
 
 // ---- Reference: pages of radio facts to look up in the field. Up/Down scroll, P1/P2 page ----
-static const char *const ref_title[] = { "Phonetic alphabet", "Q codes", "2 m band (US)", "70 cm band (US)", "GMRS / FRS", "Signal reports", "Weather radio", "Common tones" };
-static const char *const ref_text[] = {
-	"A Alfa      N November\nB Bravo     O Oscar\nC Charlie   P Papa\nD Delta     Q Quebec\nE Echo      R Romeo\nF Foxtrot   S Sierra\nG Golf      T Tango\nH Hotel     U Uniform\nI India     V Victor\nJ Juliett   W Whiskey\nK Kilo      X X-ray\nL Lima      Y Yankee\nM Mike      Z Zulu",
-	"QRM  interference\nQRN  static, noise\nQRO  more power\nQRP  low power\nQRT  stopping\nQRZ  who is calling?\nQSB  signal fading\nQSL  received, confirm\nQSO  a contact\nQSY  change frequency\nQTH  location",
-	"144.00-144.10  CW, weak\n144.10-144.30  SSB\n144.39  APRS\n145.10-145.50  rpt, -600k\n145.80  ISS, satellites\n146.52  national simplex\n146.61-147.00  rpt, -600k\n147.00-147.39  rpt, +600k\nSimplex: 146.40-146.58",
-	"420-432  ATV, links\n432.10  SSB, weak signal\n435-438  satellites\n440-445  repeaters\n  input +5 MHz above\n  (ARS sets it)\n446.00  national simplex\n441.00  DMR simplex",
-	"1-7  462.5625-.7125\n  5 W, shared with FRS\n8-14  467.5625-.7125\n  0.5 W, narrow\n15-22  462.550-.725\n  50 W, repeater outputs\nRepeater input +5 MHz\nGMRS needs a license\n(FCC, no test, 10 years)",
-	"R  readability 1-5\n  1 unreadable, 5 perfect\nS  strength 1-9\n  S9 = -73 dBm (HF),\n  -93 dBm (VHF/UHF)\nT  tone 1-9 (CW)\n59  a perfect phone report\n599  a perfect CW report",
-	"NOAA weather radio\n1  162.550   5  162.450\n2  162.400   6  162.500\n3  162.475   7  162.525\n4  162.425\nThe Weather app shows\nwhich one is strongest",
-	"CTCSS often used here:\n100.0  103.5  110.9\n114.8  123.0  127.3\n131.8  136.5  141.3\n146.2  151.4  156.7\nTools > Tone scan finds\nthe one a station uses",
-};
+static const ui_text_id_t ref_title[] = { TXT_REF_TITLE_PHONETIC, TXT_REF_TITLE_Q_CODES, TXT_REF_TITLE_2M_US, TXT_REF_TITLE_70CM_US, TXT_REF_TITLE_GMRS, TXT_REF_TITLE_RST, TXT_REF_TITLE_WEATHER, TXT_REF_TITLE_TONES };
+static const ui_text_id_t ref_text[] = { TXT_REF_TEXT_PHONETIC, TXT_REF_TEXT_Q_CODES, TXT_REF_TEXT_2M_US, TXT_REF_TEXT_70CM_US, TXT_REF_TEXT_GMRS, TXT_REF_TEXT_RST, TXT_REF_TEXT_WEATHER, TXT_REF_TEXT_TONES };
 #define NREF ((int)(sizeof ref_title / sizeof ref_title[0]))
 static int ref_page, ref_top;
 void ref_draw(void)
 {
-	app_title(ref_title[ref_page]);
+	app_title(ui_tr(ref_title[ref_page]));
 	gfx_round(CARD_X, 50, CARD_W, 220, 14, C_CARD, C_BG);
-	const char *s = ref_text[ref_page];
+	const char *s = ui_tr(ref_text[ref_page]);
+	int lines = 1; for (const char *q = s; *q; q++) lines += *q == '\n';
+	if (ref_top + 10 > lines) ref_top = lines > 10 ? lines - 10 : 0;
 	int line = 0, y = 58;
 	while (*s) {
-		char l[40]; int n = 0;
-		while (*s && *s != '\n' && n < 39) l[n++] = *s++;
+		char l[80]; int n = 0;
+		while (*s && *s != '\n') {
+			int bytes = ui_utf8_char_bytes(s);
+			if (n + bytes >= (int)sizeof l) break;
+			memcpy(l + n, s, bytes); n += bytes; s += bytes;
+		}
 		l[n] = 0; if (*s == '\n') s++;
 		if (line++ < ref_top) continue;
 		if (y > 250) break;
 		char *gap = 0; for (int i = 1; l[i] && l[i + 1] && l[i + 2]; i++) if (l[i] == ' ' && l[i + 1] == ' ' && l[i + 2] == ' ') { gap = &l[i]; break; }		// two columns: the second one lined up at the middle
 		if (gap && gap != l) { char *r = gap; while (*r == ' ') r++; *gap = 0; gfx_text(&f_small, 14, y, l, C_TEXT, C_CARD); gfx_text(&f_small, 112, y, r, C_TEXT, C_CARD); }
-		else gfx_text(&f_small, 14, y, l, C_TEXT, C_CARD);
+		else { const font_t *f = gfx_text_w(&f_small, l) > CARD_W - 8 && ui_language_get() != UI_LANG_EN ? &f_tiny : &f_small; gfx_text(f, 14, y, l, C_TEXT, C_CARD); }
 		y += 20;
 	}
-	char t[80], *p = put_u(t, (uint32_t)ref_page + 1, 1, ' '); *p++ = '/'; p = put_u(p, NREF, 1, ' '); put_s(p, "   P1 P2: page   Up Dn: scroll");	// 1.7: what Up / Down do
+	char t[80], *p = put_u(t, (uint32_t)ref_page + 1, 1, ' '); *p++ = '/'; p = put_u(p, NREF, 1, ' '); put_s(p, ui_tr(TXT_REF_HINT));	// 1.7: what Up / Down do
 	gfx_text_c(&f_tiny, SAFE_W / 2, 284, t, C_DIM, C_BG);
 }
 void ref_key(int k)
 {
 	if (k == K_P2 || k == K_P1) { ref_page = (ref_page + (k == K_P2 ? 1 : NREF - 1)) % NREF; ref_top = 0; }
-	else if (k == K_DOWN) { int n = 1; for (const char *s = ref_text[ref_page]; *s; s++) n += *s == '\n'; if (ref_top + 10 < n) ref_top++; }
+	else if (k == K_DOWN) { int n = 1; for (const char *s = ui_tr(ref_text[ref_page]); *s; s++) n += *s == '\n'; if (ref_top + 10 < n) ref_top++; }
 	else if (k == K_UP) { if (ref_top) ref_top--; }
 	else return;
 	ref_draw();
@@ -98,19 +95,20 @@ static void cb_mod_toggle(void)		// EA7JRS: # in the list: AM <-> FM, kept (x[45
 // ---- Clone to radio: this radio's settings and channels to another WaveX DM-32 over a radio-to-radio cable ----
 void clone_draw(void)
 {
-	app_title("Clone to radio");
-	empty_card_at(52, IC_DUAL, C_TEAL, "Copy to another DM-32", "Settings and channels go over", "a radio-to-radio clone cable");
-	gfx_text_c(&f_tiny, SAFE_W / 2, 220, "Other radio: WaveX " WAVEX_VERSION, C_DIM, C_BG);
-	gfx_text_c(&f_tiny, SAFE_W / 2, 236, "turned on, Cable = PC link", C_DIM, C_BG);
-	gfx_text_c(&f_tiny, SAFE_W / 2, 252, "It keeps its own IDs, keys, PIN", C_DIM, C_BG);
-	gfx_text_c(&f_tiny, SAFE_W / 2, 276, "OK: send   Back: leave", C_DIM, C_BG);
+	app_title(ui_tr(TXT_TOOLS_CLONE));
+	empty_card_at(52, IC_DUAL, C_TEAL, ui_tr(TXT_CLONE_COPY), ui_tr(TXT_CLONE_SETTINGS), ui_tr(TXT_CLONE_CABLE));
+	char ver[64]; char *p = put_s(ver, ui_tr(TXT_CLONE_OTHER_PREFIX)); put_s(p, WAVEX_VERSION);
+	gfx_text_c(&f_tiny, SAFE_W / 2, 220, ver, C_DIM, C_BG);
+	gfx_text_c(&f_tiny, SAFE_W / 2, 236, ui_tr(TXT_CLONE_OTHER_ON), C_DIM, C_BG);
+	gfx_text_c(&f_tiny, SAFE_W / 2, 252, ui_tr(TXT_CLONE_KEEPS), C_DIM, C_BG);
+	gfx_text_c(&f_tiny, SAFE_W / 2, 276, ui_tr(TXT_CLONE_HINT), C_DIM, C_BG);
 }
 void clone_key(int k)
 {
 	if (k != K_OK) return;
-	ui_toast("Sending...");
+	ui_toast(ui_tr(TXT_CLONE_SENDING));
 	const char *why = port_clone();
-	ui_toast(why[0] ? why : "Copied, other radio restarts");
+	ui_toast(why[0] ? ui_tr_radio_notice(why) : ui_tr(TXT_CLONE_DONE));
 }
 
 
@@ -152,28 +150,28 @@ void net_draw(int full)
 {
 	char t[80], *p;
 	if (full) {
-		app_title("Network");
+		app_title(ui_tr(TXT_TOOLS_NETWORK));
 		gfx_round(CARD_X, 160, CARD_W, 98, 14, C_CARD, C_BG);
-		gfx_text(&f_tiny, 14, 166, "ON THE COMPUTER", C_DIM, C_CARD);
+		gfx_text(&f_tiny, 14, 166, ui_tr(TXT_NET_PC_TITLE), C_DIM, C_CARD);
 		gfx_text(&f_tiny, 14, 184, "pppd <port> 115200 noauth local", C_TEXT, C_CARD);
-		gfx_text(&f_tiny, 14, 200, "Browser: http://10.73.0.1", C_TEXT, C_CARD);
+		gfx_text(&f_tiny, 14, 200, ui_tr(TXT_NET_BROWSER), C_TEXT, C_CARD);
 		gfx_text(&f_tiny, 14, 216, "Hamlib: NET rigctl 10.73.0.1:4532", C_TEXT, C_CARD);
-		gfx_text(&f_tiny, 14, 232, "Full guide: the WaveX install page", C_DIM, C_CARD);
-		gfx_text_c(&f_tiny, SAFE_W / 2, 268, "OK: Cable port to Network", C_DIM, C_BG);
+		gfx_text(&f_tiny, 14, 232, ui_tr(TXT_NET_GUIDE), C_DIM, C_CARD);
+		gfx_text_c(&f_tiny, SAFE_W / 2, 268, ui_tr(TXT_NET_HINT), C_DIM, C_BG);
 	}
 	int on = port_mode() == PORT_NET, up = on && net_up();
 	gfx_round(CARD_X, 52, CARD_W, 98, 14, C_CARD, C_BG);
-	gfx_text(&f_tiny, 14, 58, "LINK", C_DIM, C_CARD);
-	gfx_text(&f_med, 14, 74, !on ? "Cable: not Network" : up ? "Connected" : "Waiting for PC", !on ? C_DIM : up ? C_GREEN : C_ORANGE, C_CARD);
-	p = put_s(t, "Radio 10.73.0.1   "); put_s(p, up ? "PC .2" : "");
+	gfx_text(&f_tiny, 14, 58, ui_tr(TXT_NET_LINK), C_DIM, C_CARD);
+	gfx_text(&f_med, 14, 74, !on ? ui_tr(TXT_NET_NOT_ON) : up ? ui_tr(TXT_NET_CONNECTED) : ui_tr(TXT_NET_WAITING), !on ? C_DIM : up ? C_GREEN : C_ORANGE, C_CARD);
+	p = put_s(t, ui_tr(TXT_NET_RADIO_PREFIX)); put_s(p, up ? "PC .2" : "");
 	gfx_text(&f_small, 14, 102, t, C_TEXT, C_CARD);
-	p = put_s(t, "Requests "); put_u(p, net_hits(), 1, ' ');
+	p = put_s(t, ui_tr(TXT_NET_REQ)); put_u(p, net_hits(), 1, ' ');
 	gfx_text(&f_small, 14, 124, t, C_DIM, C_CARD);
 	net_seen = net_hits(); net_was = up;
 }
 void net_key(int k)
 {
-	if (k == K_OK && port_mode() != PORT_NET) { port_set_mode(PORT_NET); ui_toast("Cable port: Network"); net_draw(0); }
+	if (k == K_OK && port_mode() != PORT_NET) { port_set_mode(PORT_NET); ui_toast(ui_tr(TXT_NET_ON)); net_draw(0); }
 }
 
 // ---- Flashlight: the screen all white at full light; any key ends it ----

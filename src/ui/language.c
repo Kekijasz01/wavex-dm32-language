@@ -145,6 +145,8 @@ const char *ui_tr_radio_notice(const char *message)
 		TXT_RADIO_BOOT_ZONE,
 		TXT_UI_TRANSMITTING,
 		TXT_UI_NO_VOICE_CODEC,
+		TXT_CLONE_NEED_PC, TXT_CLONE_NO_RADIO, TXT_CLONE_VERSION,
+		TXT_CLONE_NO_REPLY, TXT_CLONE_WRITE_REFUSED, TXT_CLONE_SAVE_FAILED,
 	};
 	const char *tr = notice_part(message, strlen(message), fixed, sizeof fixed / sizeof fixed[0]);
 	if (tr) return tr;

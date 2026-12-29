@@ -99,7 +99,7 @@ void radiochk_draw(int full)
 	uint32_t id = flash_id();
 	p = put_s(t, "Flash ");
 	for (int i = 20; i >= 0; i -= 4) *p++ = hx[(id >> i) & 15];
-	p = put_s(p, "  IDs "); p = put_u(p, iddb_count(), 1, ' ');	// the DMR ID database
+	p = put_s(p, ui_tr(TXT_DIAG_IDS_PREFIX)); p = put_u(p, iddb_count(), 1, ' ');	// the DMR ID database
 	*p = 0;
 	RC_ADD(&f_small, 16, y, t, id ? C_TEXT : C_RED); y += 24;
 	p = put_s(t, "Z"); p = put_u(p, (uint32_t)codeplug_found(), 1, ' ');

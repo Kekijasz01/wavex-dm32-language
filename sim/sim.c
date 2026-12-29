@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include "../src/gfx.h"
 #include "../src/ui.h"
+#include "../src/ui/language.h"
 #include "../src/gps.h"
 #include "../src/tonefind.h"
 #include "../src/fmath.h"
@@ -357,6 +358,15 @@ int main(int argc, char **argv)
 				ui_tick(1000); radio_tick(10); ui_redraw(); continue;
 			}
 			if (!strncmp(t, "tz:", 3)) { void ui_demo_tz(int); ui_demo_tz(atoi(t + 3)); continue; }	// pictures: a time zone by its number (6 Eastern)
+			// Localization tests: exercise hardware-only statuses without touching a real radio.
+			if (!strcmp(t, "netdemo")) { void sim_net_link(int, uint32_t); sim_net_link(1, 123); ui_redraw(); continue; }
+			if (!strcmp(t, "bootwarn:stack")) { ui_toast(ui_tr(TXT_BOOT_STACK_WARN)); continue; }
+			if (!strcmp(t, "bootwarn:crash")) { ui_toast(ui_tr(TXT_BOOT_CRASH_WARN)); continue; }
+			if (!strcmp(t, "pcstatus")) {
+				const char *status = getenv("SIM_PC_STATUS");
+				if (status) { void ui_pc_note(const char *, uint32_t, uint32_t, int); ui_pc_note(status, 3, 10, 0); }
+				continue;
+			}
 			if (!strcmp(t, "crash")) { void ui_crash_screen(uint32_t, uint32_t); ui_crash_screen(2, 0x0301ABCDu); continue; }	// what a crash shows
 			if (!strcmp(t, "quiet")) { void sim_stations(int n); sim_stations(0); continue; }	// tests: nothing on the air
 			if (!strncmp(t, "scankey:", 8)) { extern int sim_scan_from, sim_scan_n; sim_scan_n = 0; sim_scan_from = atoi(t + 8); continue; }	// 1.5 (sim_hw.c)
