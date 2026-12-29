@@ -79,20 +79,20 @@ static uint32_t cb_hz(int i)
 }
 static void cb_row(int i, char *a, char *b)
 {
-	char *p = put_s(a, "CH "); p = put_u(p, (uint32_t)i + 1, 1, ' ');
-	if (ui_setting(SET_CBREG)->v != 4) { if (i == 8) put_s(p, "  emergency"); else if (i == 18) put_s(p, "  highway"); }
+	char *p = put_s(a, ui_tr(TXT_CB_CH_PREFIX)); p = put_u(p, (uint32_t)i + 1, 1, ' ');
+	if (ui_setting(SET_CBREG)->v != 4) { if (i == 8) put_s(p, ui_tr(TXT_CB_EMERGENCY)); else if (i == 18) put_s(p, ui_tr(TXT_CB_HIGHWAY)); }
 	uint32_t hz = cb_hz(i);
 	p = put_u(b, hz / 1000000u, 1, ' '); *p++ = '.'; p = put_u(p, hz / 1000u % 1000u, 3, '0');
 	if (hz % 1000u) put_u(p, hz % 1000u / 10u, 2, '0');
 }
 static int cb_i = 18;
 void cb_open(void) { list_set(ui_screen_list(), 40, cb_i, cb_row); }
-void cb_draw(void) { list_draw(ui_screen_list(), cb_is_fm() ? "CB radio  FM" : "CB radio  AM", cb_is_fm() ? "OK: listen (receive only)  #: AM" : "OK: listen (receive only)  #: FM"); }
+void cb_draw(void) { list_draw(ui_screen_list(), cb_is_fm() ? ui_tr(TXT_CB_FM_TITLE) : ui_tr(TXT_CB_AM_TITLE), cb_is_fm() ? ui_tr(TXT_CB_FM_HINT) : ui_tr(TXT_CB_AM_HINT)); }
 static void cb_mod_toggle(void)		// EA7JRS: # in the list: AM <-> FM, kept (x[45] bits 3-4) until the CB band changes
 {
 	xbits_set(45, 3, 2, cb_is_fm() ? 1u : 2u); settings_dirty(); cb_apply();
 	radio_retune();			// on a CB channel now: heard the new way at once
-	cb_draw(); ui_toast(cb_is_fm() ? "CB in FM" : "CB in AM");
+	cb_draw(); ui_toast(cb_is_fm() ? ui_tr(TXT_CB_FM_TOAST) : ui_tr(TXT_CB_AM_TOAST));
 }
 
 // ---- Clone to radio: this radio's settings and channels to another WaveX DM-32 over a radio-to-radio cable ----
@@ -118,15 +118,15 @@ void clone_key(int k)
 static char df_txt[24]; static int df_n;
 void dtmf_draw(int full)
 {
-	if (full) { app_title("DTMF dialer"); gfx_text_c(&f_tiny, SAFE_W / 2, 262, "0-9 * #: digits   P1 P2: A B", C_DIM, C_BG); gfx_text_c(&f_tiny, SAFE_W / 2, 278, "OK: send on air   Back: delete", C_DIM, C_BG); }
+	if (full) { app_title(ui_tr(TXT_DTMF_TITLE)); gfx_text_c(&f_tiny, SAFE_W / 2, 262, ui_tr(TXT_DTMF_DIGIT_HINT), C_DIM, C_BG); gfx_text_c(&f_tiny, SAFE_W / 2, 278, ui_tr(TXT_DTMF_SEND_HINT), C_DIM, C_BG); }
 	gfx_round(CARD_X, 60, CARD_W, 70, 14, C_CARD, C_BG);
 	if (df_n) text_fit(&f_big, 14, 82, df_txt, C_TEXT, C_CARD, SAFE_W - 10);
-	else gfx_text_c(&f_med, SAFE_W / 2, 84, "Type digits", C_SEP, C_CARD);
+	else gfx_text_c(&f_med, SAFE_W / 2, 84, ui_tr(TXT_DTMF_ENTER), C_SEP, C_CARD);
 	gfx_round(CARD_X, 140, CARD_W, 110, 14, C_CARD, C_BG);
-	gfx_text_c(&f_tiny, SAFE_W / 2, 150, "Repeater control, autopatch,", C_DIM, C_CARD);
-	gfx_text_c(&f_tiny, SAFE_W / 2, 166, "EchoLink and AllStar nodes", C_DIM, C_CARD);
-	gfx_text_c(&f_tiny, SAFE_W / 2, 194, "While talking on FM, the", C_DIM, C_CARD);
-	gfx_text_c(&f_tiny, SAFE_W / 2, 210, "keypad sends DTMF too", C_DIM, C_CARD);
+	gfx_text_c(&f_tiny, SAFE_W / 2, 150, ui_tr(TXT_DTMF_USE_1), C_DIM, C_CARD);
+	gfx_text_c(&f_tiny, SAFE_W / 2, 166, ui_tr(TXT_DTMF_USE_2), C_DIM, C_CARD);
+	gfx_text_c(&f_tiny, SAFE_W / 2, 194, ui_tr(TXT_DTMF_USE_3), C_DIM, C_CARD);
+	gfx_text_c(&f_tiny, SAFE_W / 2, 210, ui_tr(TXT_DTMF_USE_4), C_DIM, C_CARD);
 }
 int dtmf_back(void) { if (!df_n) return 0; df_txt[--df_n] = 0; dtmf_draw(0); return 1; }
 void dtmf_key(int k)
@@ -136,12 +136,12 @@ void dtmf_key(int k)
 	else if (k == K_STAR) c = '*'; else if (k == K_HASH) c = '#'; else if (k == K_P1) c = 'A'; else if (k == K_P2) c = 'B';
 	if (c) { if (df_n < 22) { df_txt[df_n++] = c; df_txt[df_n] = 0; } dtmf_draw(0); return; }
 	if (k != K_OK || !df_n) return;
-	if (rv.mode) { ui_toast("DTMF needs an FM channel"); return; }
+	if (rv.mode) { ui_toast(ui_tr(TXT_DTMF_NEEDS_FM)); return; }
 	if (!radio_ptt(1)) { ui_toast(ui_tr_radio_notice(radio_tx_why())); return; }
 	delay_ms(dtmflead_ms[ui_setting(SET_DTMFLEAD)->v % 6]);	// EA7JRS (#66): Settings > FM > DTMF lead-in, for repeaters and EchoLink
 	for (int i = 0; i < df_n; i++) { radio_dtmf(df_txt[i]); delay_ms(100); radio_tick_dtmf_off(); delay_ms(60); }
 	delay_ms(150); radio_ptt(0);
-	ui_toast("Sent");
+	ui_toast(ui_tr(TXT_MSG_SENT));
 	dtmf_draw(1);
 }
 

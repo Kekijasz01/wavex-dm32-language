@@ -23,6 +23,7 @@
 #include "../src/ysf.h"
 #include "../src/dpmr.h"
 #include "../src/aprs.h"
+#include "../src/rds.h"
 #include "../src/inbox.h"
 #include "../src/pocsag.h"
 void gps_power(int on) { (void)on; }
@@ -440,6 +441,22 @@ int main(int argc, char **argv)
 					for (int i = 0; i < n && i < 20; i++) { snprintf(L->r[i].id, sizeof L->r[i].id, "%d", 10 + i);	/* 1.8 (PR #207): ids are text */ snprintf(L->r[i].name, 17, "%s", nm[i % 7]); snprintf(L->r[i].desc, 15, "%s", ds[i % 7]); L->r[i].users = (uint8_t)(i * 3 % 7); }
 					L->n = (uint8_t)(n > 20 ? 20 : n); L->done = (uint8_t)(cut ? 2 : 1); L->seq++; }
 				continue; }
+			if (!strncmp(t, "rdspty:", 7)) { // tests: PTY 0-31, optional traffic announcement (0/1)
+                unsigned pty = 0, ta = 0;
+                if (sscanf(t + 7, "%u,%u", &pty, &ta) >= 1 && pty <= 31 && ta <= 1) {
+                    int rds_group(uint16_t, uint16_t, uint16_t, uint16_t, uint16_t);
+                    for (int j = 0; j < 4; j++)
+                        rds_group(0, 0xE211, (uint16_t)(0x0400 | pty << 5 | ta << 4 | j), 0, 0x5858);
+                    ui_redraw(); ui_tick(100);
+                }
+                continue;
+            }
+            if (!strcmp(t, "receiverstate")) {
+                printf("fm=%u pty=%d ta=%d scope=%u/%u att=%d rpt=%d tone=%u/%u|",
+                       saved.fm_khz, rds_pty(), rds_ta(), scope_center(), scope_step(), rf_atten_on(),
+                       radio_repeater_mode_get(), tonefind.kind, tonefind.index);
+                continue;
+            }
 			if (!strcmp(t, "rdsdemo")) {	// EA7JRS: pictures: a station's RDS as rds.c takes it (pop, TP, RT+ artist / title)
 				int rds_group(uint16_t, uint16_t, uint16_t, uint16_t, uint16_t);
 				const char *rt = "ADELE - HELLO   \r   ";

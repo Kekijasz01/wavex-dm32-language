@@ -43,14 +43,14 @@ int rf_level(void) { return fake(at); }
 void rf_quick_tune(uint32_t hz) { at = hz; }
 uint16_t rf_reg(uint8_t r) { return 0; }
 int bcast_probe(void) { return 0x5804; }
-int bcast_on(uint32_t khz) { return 1; }
+int bcast_on(uint32_t khz) { return !getenv("SIM_FM_FAIL"); }
 void bcast_off(void) {}
 void bcast_tune(uint32_t khz) {} void bcast_af_tune(uint32_t khz) {} void bcast_deemph50(int on50) {} int bcast_rssi(void) { return 42; }
 void bcast_seek(int up) {}
 void bcast_volume(int v) {}
-const char *bcast_call(void) { return "WXFM"; } uint16_t bcast_pi(void) { return 0xB205; }
-int bcast_rds(const char **ps, const char **rt) { *ps = "WXFM"; *rt = "Demo station"; return 0; }
-void bcast_rds_counts(uint16_t *g, uint16_t *c) { *g = 120; *c = 118; }
+const char *bcast_call(void) { return getenv("SIM_RDS_EMPTY") ? "" : "WXFM"; } uint16_t bcast_pi(void) { return getenv("SIM_RDS_EMPTY") ? 0 : 0xB205; }
+int bcast_rds(const char **ps, const char **rt) { *ps = getenv("SIM_RDS_EMPTY") ? "" : "WXFM"; *rt = getenv("SIM_RDS_EMPTY") ? "" : "Demo station"; return 0; }
+void bcast_rds_counts(uint16_t *g, uint16_t *c) { const char *empty = getenv("SIM_RDS_EMPTY"); *g = empty && !strcmp(empty, "1") ? 0 : 120; *c = *g ? 118 : 0; }
 int bcast_status(uint32_t *khz, int *rssi, int *stereo, int *done) { *rssi = 42; *stereo = 1; *done = 0; return 1; }
 uint32_t flash_id(void) { return 0xEF4018; }
 // the user's own backup stands in for the data flash (its codeplug)
@@ -379,7 +379,7 @@ void dmr_set_alias(const char *t) { (void)t; }
 uint8_t port_sect[4096];
 void board_cpuid(uint32_t w[4]) { w[0] = 0x0A240000u; w[1] = 0x10000000u; w[2] = 0x20000000u; w[3] = 0x30000000u; }	// (made up, for the picture)
 uint32_t board_stack_free(void) { return 0; } crash_t crash_log; void wd_start(void) {} void wd_stop(void) {} void wd_feed(void) {} void wd_up_10s(void) {}
-void rf_counter(int on) { (void)on; } int rf_counter_read(uint32_t *a, uint32_t *b) { *a = 0x8000; *b = 0; return 0; }
+void rf_counter(int on) { (void)on; } int rf_counter_read(uint32_t *a, uint32_t *b) { *a = 0x8000; *b = 0; const char *hz = getenv("SIM_FCOUNT_HZ"); return hz ? (int)(strtoul(hz, 0, 10) / 10u) : 0; }
 static int sim_nap; void rf_sleep(int on) { sim_nap = on; } int rf_napping(void) { return sim_nap; }
 // APRS+ (EA7JRS): the SSDV picture's sectors (FLASH_SSDV) kept in memory, so the app finds its packets again
 static unsigned char sim_ssdv[0x7000]; static int sim_ssdv_init;
