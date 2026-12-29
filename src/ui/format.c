@@ -55,9 +55,16 @@ char *put_fix(char *p, int32_t v, int decimals)
 
 char *put_tone(char *p, uint16_t t)
 {
-	if (!t) return put_s(p, "Off");
+	if (!t) return put_s(p, ui_tr(TXT_VAL_OFF));
 	if (t & 0x8000) { *p++ = 'D'; *p++ = (char)('0' + ((t >> 6) & 7)); *p++ = (char)('0' + ((t >> 3) & 7)); *p++ = (char)('0' + (t & 7)); *p++ = t & 0x4000 ? 'I' : 'N'; *p = 0; return p; }
 	p = put_u(p, t / 10, 1, ' '); *p++ = '.'; return put_u(p, t % 10, 1, ' ');
+}
+
+const char *ui_zone_name(int zone)
+{
+    if (zone == ZONE_MEM) return ui_tr(TXT_ZONE_MEMORIES);
+    if (zone == ZONE_RPT) return ui_tr(TXT_ZONE_REPEATERS);
+    return zone_name(zone);
 }
 
 const char *mode_name(int m) { static const char *n[] = { "FM", "DMR", "P25", "NXDN", "NXDN96", "dPMR", "YSF", "M17", "D-STAR", "SSB", "AM" }; return n[m >= 0 && m < 11 ? m : 0]; }

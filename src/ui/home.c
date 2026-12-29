@@ -70,7 +70,7 @@ static __attribute__((noinline)) const char *side_letter(int other) { return sid
 static void home_zone_card(const char *name, const char *sh, const char *tn)
 {
 	char z[40], n[64], fq[24], sub[3] = "";
-	strncpy(z, zone_name(radio_zone()), sizeof z - 1); z[sizeof z - 1] = 0; fit_dots(&f_small, z, 172);
+	strncpy(z, ui_zone_name(radio_zone()), sizeof z - 1); z[sizeof z - 1] = 0; fit_dots(&f_small, z, 172);
 	strncpy(n, name, sizeof n - 1); n[sizeof n - 1] = 0;
 	const font_t *f = &f_big; int dy = 0;	// a long name: the medium size, then the small one cut with ".."
 	if (gfx_text_w(f, n) > 178) { f = &f_med; dy = 4; if (gfx_text_w(f, n) > 178) { f = &f_small; dy = 7; fit_dots(f, n, 178); } }
@@ -403,7 +403,7 @@ void home_side_b(void)
 		// mode and what it listens for (tone or code; DMR colour code, slot, talk group)
 		int heard = rv.dual == 2 || (pttb_hold && rv.tx && radio_on_b()), b = side_b_now() ^ heard;	// (b: this card is side A)
 		// 1.8 (PR #246; Zone name on): the other side's zone (or VFO) where "SIDE B" was, and its letter in the corner
-		const char *oz = zone_card && saved.x[140] == 0xB1 ? (saved.x[141] ? "VFO" : zone_name(saved.x[142])) : 0;
+		const char *oz = zone_card && saved.x[140] == 0xB1 ? (saved.x[141] ? "VFO" : ui_zone_name(saved.x[142])) : 0;
 		color_t lc = heard ? C_ORANGE : rv.dual ? C_TEAL : C_DIM;
 		{ char lb[80], *q = lb;
 		  if (oz) {

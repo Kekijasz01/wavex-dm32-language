@@ -92,7 +92,9 @@ void list_hint(ui_list_t *list, const char *hint)
 	char l1[80], *l2 = 0;
 	int bytes = utf8_prefix_len(hint, (int)sizeof l1 - 1);
 	memcpy(l1, hint, bytes); l1[bytes] = 0;
-	if (gfx_text_w(&f_tiny, l1) > SAFE_W - 8) {
+	char *nl = l1; while (*nl && *nl != '\n') nl++;
+	if (*nl) { *nl = 0; l2 = nl + 1; }
+	else if (gfx_text_w(&f_tiny, l1) > SAFE_W - 8) {
 		int n = (int)strlen(l1), best = -1, bd = 999;
 		for (int pass = 0; pass < 2 && best < 0; pass++)
 			for (int i = 1; i < n - 1; i++)

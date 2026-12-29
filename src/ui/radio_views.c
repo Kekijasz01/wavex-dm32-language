@@ -63,7 +63,7 @@ void scan_draw_part(int full)
 	}
 	gfx_round(CARD_X, 124, CARD_W, 130, 14, C_CARD, C_BG);
 	if (radio_is_vfo()) { p = put_s(t, "VFO band, "); p = put_s(p, ui_setting_value(SET_STEP, ui_setting(SET_STEP)->v)); put_s(p, " steps"); }
-	else { p = put_s(t, "Zone "); strncpy(p, zone_name(radio_zone()), 14); p[14] = 0; }
+	else { p = put_s(t, "Zone "); strncpy(p, ui_zone_name(radio_zone()), 14); p[14] = 0; }
 	gfx_text(&f_small, 16, 132, t, C_DIM, C_CARD);
 	gfx_text(&f_med, 16, 156, rv.name, C_TEXT, C_CARD);
 	put_freq(t, rv.hz, 4);
@@ -167,7 +167,7 @@ static void dual_part(void)		// the card and the on / off line, each painted who
 	other_get(&vfo, &z, &i, &hz);
 	int b = side_b_now();		// this side is B (the other one is A)
 	p = put_s(t1, rv.name); p = put_s(p, "  "); put_freq(p, rv.hz, 3);
-	p = put_s(t2, b ? "SIDE A  " : "SIDE B  "); put_s(p, vfo ? "VFO" : zone_name(z));
+	p = put_s(t2, b ? "SIDE A  " : "SIDE B  "); put_s(p, vfo ? "VFO" : ui_zone_name(z));
 	if (vfo) { p = put_freq(t3, hz, 4); put_s(p, " MHz"); }
 	else { const chan_t *c = zone_chan(z, i); p = put_s(t3, c->name); p = put_s(p, "  "); put_freq(p, c->rx, 3); }
 	gfx_item_t it[4] = { { &f_small, 16, 122, C_DIM, b ? "SIDE B  (this side)" : "SIDE A  (this side)" },
