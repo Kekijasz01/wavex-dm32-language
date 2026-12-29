@@ -21,6 +21,17 @@ int utf8_prefix_len(const char *s, int max_bytes)
     return utf8_boundary(s, n);
 }
 
+// A whole UTF-8 character, or a single byte for invalid input.
+int ui_utf8_char_bytes(const char *s)
+{
+    uint8_t c = (uint8_t)*s;
+    int n = c >= 0xC2 && c <= 0xDF ? 2 : c >= 0xE0 && c <= 0xEF ? 3 :
+            c >= 0xF0 && c <= 0xF4 ? 4 : 1;
+    for (int i = 1; i < n; i++)
+        if (((uint8_t)s[i] & 0xC0) != 0x80) return 1;
+    return n;
+}
+
 // Remove one complete UTF-8 character from the end of a string.
 static int utf8_pop(char *s, int n)
 {
@@ -218,10 +229,12 @@ int text_wrap(const char *s, char out[3][52])	// word wrap into up to 3 lines of
 		int end = i, brk = -1;
 		char ln[52];
 		while (end < len && end - i < 50) {
-			memcpy(ln, s + i, (size_t)(end - i + 1)); ln[end - i + 1] = 0;
+			int next = end + ui_utf8_char_bytes(s + end);
+			if (next - i > 50) break;
+			memcpy(ln, s + i, (size_t)(next - i)); ln[next - i] = 0;
 			if (gfx_text_w(&f_tiny, ln) > 184) break;
 			if (s[end] == ' ') brk = end;
-			end++;
+			end = next;
 		}
 		if (end < len && brk > i && n < 2) end = brk;	// break at the last space that fits
 		memcpy(out[n], s + i, (size_t)(end - i)); out[n][end - i] = 0;

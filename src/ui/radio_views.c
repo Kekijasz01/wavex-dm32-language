@@ -18,6 +18,7 @@
 #include "route.h"
 #include "settings.h"
 #include "ui.h"
+#include "language.h"
 
 // ---- key test ----
 
@@ -274,11 +275,11 @@ static void recent_row(int i, char *a, char *b)
 	strncpy(p, r->name, 12); p[12] = 0;	// 1.7: the whole name (8 letters were kept)
 	p = put_freq(b, r->hz, 3);
 	// 1.7: how long it was heard, when the name still fits beside it ("12:30 2M CA..  146.520 1s")
-	char d[12], *q = put_s(d, " "); q = put_u(q, r->secs, 1, ' '); put_s(q, "s");
+	char d[12], *q = put_s(d, " "); q = put_u(q, r->secs, 1, ' '); put_s(q, ui_tr(TXT_RECENT_SECONDS_SUFFIX));
 	if (gfx_text_w(&f_small, a) + gfx_text_w(&f_small, b) + gfx_text_w(&f_small, d) + 10 <= 188) put_s(p, d);
 }
-static const char *recent_hint(void) { return recent_n ? (recent[ui_screen_list()->selected].src ? "OK: go there   #: call this ID" : "OK: go to that frequency") : ""; }
-void recent_draw(void) { list_draw(ui_screen_list(), "Recent", recent_hint()); if (!recent_n) empty_card(IC_RECENT, C_ORANGE, "Nothing heard yet", "Signals the radio hears show here"); }
+static const char *recent_hint(void) { return recent_n ? (recent[ui_screen_list()->selected].src ? ui_tr(TXT_RECENT_TUNE_CALL_HINT) : ui_tr(TXT_RECENT_TUNE_FREQ_HINT)) : ""; }
+void recent_draw(void) { list_draw(ui_screen_list(), ui_tr(TXT_RECENT_TITLE), recent_hint()); if (!recent_n) empty_card(IC_RECENT, C_ORANGE, ui_tr(TXT_RECENT_EMPTY), ui_tr(TXT_RECENT_EMPTY_HINT)); }
 
 
 void recent_open(void) { list_set(ui_screen_list(), recent_n, 0, recent_row); ui_screen_list()->small = 1; }
