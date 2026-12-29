@@ -433,6 +433,39 @@ int main(int argc, char **argv)
 				for (int ms = atoi(t + 2); ms > 0; ms -= 10) { fl_begin(); radio_tick(10); ui_tick(10); fl_end(); }
 				continue;
 			}
+            // Localization fixtures: display decoded status without requiring on-air traffic.
+            if (!strncmp(t, "wxstatus:", 9)) {
+                ysf.wx_status = (uint8_t)(atoi(t + 9) & 3); ysf.wx_seq++;
+                ysf.wx_node_id = 12345; strcpy(ysf.wx_node, "TESTNODE");
+                ysf.wx_room = 54321; strcpy(ysf.wx_name, "TESTROOM");
+                ui_redraw(); continue;
+            }
+            if (!strncmp(t, "mdcstatus:", 10)) {
+                int state = atoi(t + 10);
+                an_heard.mdc_count++; an_heard.mdc_unit = 0xABCD;
+                an_heard.mdc_op = state == 2 ? 0x02 : 0x01;
+                an_heard.mdc_arg = state == 0 ? 0x80 : 0;
+                ui_redraw(); continue;
+            }
+            if (!strncmp(t, "p25state:", 9)) {
+                int state = atoi(t + 9);
+                p25.nac = 0x293; p25.src = 16777215; p25.dst = 16777215;
+                p25.lc_ok = 1; p25.group = 0; p25.prot = state == 1;
+                p25.es_ok = state == 2; p25.alg = 0x84;
+                if (state >= 3) {
+                    p25t.seen = 1; p25t.sysid = 0x123; p25t.site = 255;
+                    p25t.tsbks = 1234; p25t.grants = 1;
+                    if (state == 4) { p25t.phase2 = 1; p25t.phase2_tg = 65535; }
+                    if (state == 5) { p25t.oob = 1; p25t.oob_hz = 851000000; }
+                }
+                ui_redraw(); continue;
+            }
+            if (!strncmp(t, "dmrcapstatus:", 13)) {
+                int state = atoi(t + 13);
+                dmr_cap.shown = state == 1; dmr_cap.crc_bad = state == 2;
+                if (state == 3) dmr_cap.n = 0;
+                ui_redraw(); continue;
+            }
 			if (!strncmp(t, "wxlist:", 7)) {	// EA7JRS: a node's rooms arrived in the WIRES-X tool: "wxlist:n,total[,cut]"
 				extern ysf_wx_list_t *ysf_wx_list; int n = 0, tot = 0, cut = 0; sscanf(t + 7, "%d,%d,%d", &n, &tot, &cut);
 				if (ysf_wx_list) { ysf_wx_list_t *L = ysf_wx_list; L->n = 0; L->total = (uint16_t)tot;

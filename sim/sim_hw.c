@@ -175,7 +175,7 @@ int c7_audio_half(int16_t *o) { return 0; }
 uint32_t board_ticks(void) { return 0; }
 uint32_t millis(void) { return 0; }	// 1.3.1 (ui_pc_note: the PC notes are drawn on the radio only)
 int sim_codec; int codec_ready(void) { return sim_codec; }
-const char *codec_status(void) { return "no codec (sim)"; }
+const char *codec_status(void) { const char *s = getenv("SIM_CODEC_STATUS"); return s ? s : "no codec (sim)"; }
 int codec_selftest(void) { return 0; }
 #include "../src/dmr.h"
 dmr_call_t dmr_call; dmr_stats_t dmr_stats;
